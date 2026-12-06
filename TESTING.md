@@ -2,7 +2,7 @@
 
 Only what was actually run is listed here.
 
-## Automated (`npm test`, 15 checks, all passing)
+## Automated (`npm test`, 19 checks, all passing)
 
 Run against the generated HTML in-process (`tests/site.test.ts`):
 
@@ -28,6 +28,16 @@ Run against the generated HTML in-process (`tests/site.test.ts`):
 - Solution finder returns a recommendation; the mobile "WhatsApp us" button is visible at 390 px and hidden at 1280 px; keyboard focus shows a 3 px outline.
 - Screenshots (home, an SEO service page, blog index; 1440 and 390 px) were taken and looked at.
 
+## Motion upgrade (measured locally; Chromium only)
+- New automated checks: boot script synchronous in head and motion.css linked on every page, no inline scripts except JSON-LD, hidden states gated behind `.motion*`, `350+` in static HTML, total JS under 60 KB gzipped, only weights 600/700, the proof section never says "verified".
+- Crawl of all 42 sitemap pages at 360, 390, 768, 1024, 1440 and 1920: all 200, no console errors, no broken images, no horizontal overflow, one h1, weights 600/700 only.
+- Compared with the previous build: titles, descriptions, canonicals, JSON-LD, every link, every word of visible text, sitemap and robots identical.
+- JS disabled and `reducedMotion: reduce`: all visible text fully opaque on every page; counter reads `350+`.
+- Contact and home forms still open WhatsApp on the settings number.
+- JS added: boot 215 B + motion 3.5 KB gzipped (app.js unchanged in role, 4.1 KB). Total JS 7.8 KB gzipped. motion.css 6.9 KB gzipped.
+- Home page, 3 local runs: CLS about 0.02 on desktop 1440 and 0 on mobile 390; LCP 230 to 370 ms (local server, no network throttling, so not comparable to field data). One residual 0.019 shift near the FAQ section was seen during scripted fast scrolling and not isolated.
+- Lighthouse was not run.
+
 ## Not tested
 
 - The live Vercel deployment (this was only served locally).
@@ -35,3 +45,6 @@ Run against the generated HTML in-process (`tests/site.test.ts`):
 - Page speed scores (Lighthouse), Google rich-result validation, social card previews.
 - Sending a real WhatsApp message; the static site only builds the link.
 - Reduced-motion behaviour was implemented in CSS and JS but not separately screen-tested.
+
+- Safari, Firefox, real phones; View Transitions and `details` easing degrade to instant in browsers without support.
+- Keyboard walk-through was checked for focus outlines only, not with a screen reader.

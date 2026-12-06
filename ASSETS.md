@@ -32,3 +32,6 @@ Poppins only, weights 600 and 700, loaded from the existing Google Fonts link. N
 ## Graphics
 
 The old CSS mock-ups (kanban "Candidate A/B", bar chart, chat bubbles) were removed. Pages now use a row of simple line icons (inline SVG, no names, numbers or results) in `src/lib/layout.ts`.
+
+## Motion graphics
+The nine service animations, the before/after diagram and the hero shapes are original inline SVG written for this site (`src/lib/art.ts`, `src/lib/pages.ts`). They contain no text or numbers. No new images, fonts or libraries were added.
