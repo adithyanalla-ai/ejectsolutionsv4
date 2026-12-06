@@ -87,31 +87,41 @@
   } else { btns[1].click(); touched = false; } // reduced motion: start on the final, connected state
 })();
 
-/* Item 3: Eject Path */
+/* Item 3: Eject Path. Contained in the .path-zone wrapper; progress 0 to 1 between the wrapper top and bottom crossing a reading line at 35% of the viewport. */
 (function () {
   var zone = document.querySelector('[data-path]');
-  if (!zone || !window.__ejectMotion || !window.__ejectTicks) return;
+  var rail = zone && zone.querySelector('.path-rail');
+  if (!rail) return;
+  var animate = !!(window.__ejectMotion && window.__ejectTicks);
   var ids = ['challenges', 'services', 'proof-of-work', 'process', 'closing'];
-  var dots = [], tops = [], zt = 0, zh = 1;
-  ids.forEach(function () { var d = document.createElement('span'); d.className = 'path-dot'; d.setAttribute('aria-hidden', 'true'); zone.appendChild(d); dots.push(d); });
+  var dots = ids.map(function () { var d = document.createElement('span'); d.className = 'path-dot'; rail.appendChild(d); return d; });
+  var tops = [], zh = 1, p = 0;
   function measure() {
-    var zr = zone.getBoundingClientRect(); zt = zr.top + scrollY; zh = zone.offsetHeight || 1;
+    var zr = zone.getBoundingClientRect(), zt = zr.top + scrollY; zh = zone.offsetHeight || 1;
     ids.forEach(function (id, i) {
       var el = document.getElementById(id); if (!el) return;
-      var t = el.getBoundingClientRect().top + scrollY - zt + 40;
-      tops[i] = Math.min(t, zh); dots[i].style.top = (tops[i] / zh * 100) + '%';
+      var h = el.querySelector('h2,.tagline-big') || el, r = h.getBoundingClientRect();
+      tops[i] = r.top + scrollY - zt + r.height / 2;
+      dots[i].style.top = Math.max(16, Math.min(zh - 30, tops[i] - 7)) + 'px';
     });
+    tick(true);
   }
-  function tick() {
-    if (innerWidth < 900) return;
-    var p = (scrollY + innerHeight * 0.6 - zt) / zh; p = Math.max(0, Math.min(1, p));
+  function tick(force) {
+    if (innerWidth < 1100) return;
+    if (!animate) { zone.style.setProperty('--pp', '1'); dots.forEach(function (d) { d.classList.add('on'); }); return; }
+    var top = zone.getBoundingClientRect().top;
+    var np = Math.max(0, Math.min(1, (innerHeight * 0.35 - top) / zh));
+    if (!force && np === p) return; p = np;
     zone.style.setProperty('--pp', p.toFixed(4));
     var y = p * zh;
     dots.forEach(function (d, i) { d.classList.toggle('on', y >= tops[i]); });
   }
-  measure(); window.addEventListener('resize', function () { measure(); tick(); });
-  window.addEventListener('load', function () { measure(); tick(); });
-  window.__ejectTicks.push(tick); tick();
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(zone);
+  [].forEach.call(document.images, function (im) { if (!im.complete) im.addEventListener('load', measure); });
+  if (animate) window.__ejectTicks.push(tick);
 })();
 
 /* Items 4 and 5: services showcase active state */
