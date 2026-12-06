@@ -130,7 +130,7 @@ const nav = (): string => `<nav id="nav" aria-label="Main"><a href="/">Home</a>
   .map((s) => `<a href="/services/${s.slug}"><b>${esc(s.name)}</b><small>${esc(s.promise)}</small></a>`)
   .join('')}<a href="/services"><b>All services →</b></a><a href="/solutions"><b>Solution finder →</b></a></div></details>
 <details><summary>Industries</summary><div class="panel one">${industries.map((i) => `<a href="/industries/${i.slug}">${esc(i.name)}</a>`).join('')}<a href="/hyderabad-and-india">Hyderabad and across India</a><a href="/industries"><b>All industries →</b></a></div></details>
-<a href="/work">Our Work</a><a href="/about">About Us</a><a href="/blog">Resources</a><a href="/contact">Contact</a><a class="btn" href="/start">Let's Solve It ↗</a></nav>`;
+<a href="/work">Our Work</a><a href="/about">About Us</a><a href="/blog">Resources</a><a href="/contact">Contact</a><a class="btn" href="/start">Let's Solve It</a></nav>`;
 
 const header = (): string => `<header><div class="wrap bar"><a href="/" class="brand"><img src="/brand/logo.webp" alt="Eject Solutions – You Reveal, We Resolve" width="116" height="56"></a>
 <button class="burger" aria-controls="nav" aria-expanded="false">Menu ☰</button>

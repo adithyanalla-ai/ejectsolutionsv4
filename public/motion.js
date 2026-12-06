@@ -37,7 +37,7 @@
   const frame = () => { queued = false; header && header.classList.toggle('scrolled', scrollY > 10); ticks.forEach((f) => f()); };
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame();
-  window.__ejectTicks = ticks; // feature modules below register here
+  window.__ejectTicks = ticks; window.__ejectMotion = motion; // feature modules below register here
 
   /* ---- magnetic buttons: pointer devices only, within 8px ---- */
   if (motion && matchMedia('(pointer: fine)').matches) {
@@ -58,5 +58,15 @@
       if (!f.__focused) { f.__focused = true; el.focus({ preventScroll: false }); setTimeout(() => (f.__focused = false), 50); }
     }, true);
     f.addEventListener('input', (e) => clear(e.target)); f.addEventListener('change', (e) => clear(e.target));
+  });
+})();
+
+/* ======== 1. hero parallax (desktop, motion only) ======== */
+(() => {
+  const motion = window.__ejectMotion; const hero = document.querySelector('.hero-home'); if (!hero || !motion) return;
+  const wide = matchMedia('(min-width: 900px)');
+  window.__ejectTicks.push(() => {
+    if (!wide.matches) { hero.style.removeProperty('--hp'); return; }
+    const h = hero.offsetHeight; hero.style.setProperty('--hp', Math.max(0, Math.min(1, scrollY / h)).toFixed(3));
   });
 })();

@@ -78,3 +78,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 @media(prefers-reduced-motion:reduce){
   .motion-ready .reveal,.motion-ready [data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}
 }
+
+/* ======== 1. Cinematic hero (home). CSS keyframes only: plays once on load, ~1.6s, text is in the HTML from first paint ======== */
+.hero-home{overflow:hidden}
+.split-lines .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.split-lines .ln>span{display:block}
+.hero-stage{position:relative;min-width:0}
+.hero-stage .blobs{position:absolute;inset:-6% -8% 14% -8%;width:116%;height:auto;z-index:0;pointer-events:none}
+.blobs path,.blobs circle{fill:var(--y)}.blobs .b2{fill:#ffe07a}.blobs .b3{fill:#fff}
+.hero-photo{position:relative;z-index:1;will-change:transform}
+.hero-stage .tags{position:relative;z-index:1}
+.hero-stage .shot img{border-radius:28px}
+@keyframes ln-up{from{transform:translate3d(0,108%,0)}to{transform:none}}
+@keyframes photo-in{from{clip-path:inset(9% 9% 9% 9% round 36px);transform:scale(1.12)}to{clip-path:inset(0 0 0 0 round 28px);transform:scale(1)}}
+@keyframes blob-settle{from{opacity:0;transform:translate3d(-6%,8%,0) scale(.82) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes fade-last{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.motion .hero-home .ln>span{animation:ln-up .8s var(--ease) both}
+.motion .hero-home .ln:nth-child(1)>span{animation-delay:.05s}
+.motion .hero-home .ln:nth-child(2)>span{animation-delay:.2s}
+.motion .hero-home .hero-photo .shot img{animation:photo-in 1.2s var(--ease) .1s both}
+.motion .hero-home .blobs path,.motion .hero-home .blobs circle{transform-box:fill-box;transform-origin:center;animation:blob-settle 1.2s var(--ease) both}
+.motion .hero-home .blobs .b2{animation-delay:.15s}.motion .hero-home .blobs .b3{animation-delay:.3s}
+.motion .hero-home .eyebrow,.motion .hero-home .hero-lead{animation:fade-last .7s var(--ease) .35s both}
+.motion .hero-home .hero-cta{animation:fade-last .6s var(--ease) 1s both}
+.motion .hero-home .tags{animation:fade-last .6s var(--ease) 1.1s both}
+/* light parallax (desktop only), driven by --hp from motion.js */
+@media(min-width:900px){
+  .motion .hero-photo{transform:translate3d(0,calc(var(--hp,0)*-3%),0)}
+  .motion .hero-stage .blobs{transform:translate3d(0,calc(var(--hp,0)*9%),0)}
+}
