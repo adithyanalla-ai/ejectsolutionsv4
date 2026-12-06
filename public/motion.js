@@ -86,3 +86,30 @@
     io.observe(svg);
   }
 })();
+
+/* Item 3: Eject Path */
+(function () {
+  var zone = document.querySelector('[data-path]');
+  if (!zone || !window.__ejectMotion || !window.__ejectTicks) return;
+  var ids = ['challenges', 'services', 'proof-of-work', 'process', 'closing'];
+  var dots = [], tops = [], zt = 0, zh = 1;
+  ids.forEach(function () { var d = document.createElement('span'); d.className = 'path-dot'; d.setAttribute('aria-hidden', 'true'); zone.appendChild(d); dots.push(d); });
+  function measure() {
+    var zr = zone.getBoundingClientRect(); zt = zr.top + scrollY; zh = zone.offsetHeight || 1;
+    ids.forEach(function (id, i) {
+      var el = document.getElementById(id); if (!el) return;
+      var t = el.getBoundingClientRect().top + scrollY - zt + 40;
+      tops[i] = Math.min(t, zh); dots[i].style.top = (tops[i] / zh * 100) + '%';
+    });
+  }
+  function tick() {
+    if (innerWidth < 900) return;
+    var p = (scrollY + innerHeight * 0.6 - zt) / zh; p = Math.max(0, Math.min(1, p));
+    zone.style.setProperty('--pp', p.toFixed(4));
+    var y = p * zh;
+    dots.forEach(function (d, i) { d.classList.toggle('on', y >= tops[i]); });
+  }
+  measure(); window.addEventListener('resize', function () { measure(); tick(); });
+  window.addEventListener('load', function () { measure(); tick(); });
+  window.__ejectTicks.push(tick); tick();
+})();
