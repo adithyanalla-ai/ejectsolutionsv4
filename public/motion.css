@@ -303,3 +303,18 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .motion-ready .people-photo .shot img{transform:scale(1);transform-origin:50% 40%}
 .motion-ready .people-photo.in .shot img{transform:scale(1.07);transition:transform 24s linear}
 @media(prefers-reduced-motion:reduce){.motion-ready .people-photo.in .shot img{transform:none;transition:none}}
+
+/* ===== Item 13: closing scene ===== */
+.tagline-big{font-weight:700;font-size:clamp(36px,6vw,84px);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px!important}
+.tagline-big span{display:inline-block}
+#closing{--stagger:320ms}
+.foot-tagline{font-weight:700;font-size:clamp(32px,7.4vw,96px);line-height:1;letter-spacing:-.03em;padding-top:36px;color:rgba(23,23,23,.12);overflow:hidden;--stagger:300ms}
+.foot-tagline span{display:inline-block}
+.motion-ready #closing{position:relative;isolation:isolate;background:var(--ivory)}
+.motion-ready #closing::before{content:'';position:absolute;inset:0;background:var(--y);opacity:var(--cp,0);z-index:-1;pointer-events:none}
+footer .fbrand img{transition:transform var(--t-image) var(--ease)}
+.motion-ready footer .fbrand img{transform:scale(.9)}
+.motion-ready footer.in .fbrand img{transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready #closing{background:var(--y)}.motion-ready #closing::before{display:none}.motion-ready footer .fbrand img{transform:none}}
+.card.feat,.tile,.post{will-change:auto}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover,.post:hover,.card.feat:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0000001a}}

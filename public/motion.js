@@ -164,3 +164,19 @@
   }
   window.__ejectTicks.push(tick); tick();
 })();
+
+/* Item 13: closing background ease (opacity only) + footer reveal */
+(function () {
+  var c = document.getElementById('closing');
+  if (!c || !window.__ejectTicks) return;
+  function tick() {
+    var r = c.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight * 0.65);
+    c.style.setProperty('--cp', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  window.__ejectTicks.push(tick); tick();
+  var f = document.querySelector('footer');
+  if (f && 'IntersectionObserver' in window && window.__ejectMotion) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in'); io.disconnect(); } }, { threshold: 0.05 });
+    if (f.getBoundingClientRect().top < innerHeight) f.classList.add('in'); else io.observe(f);
+  }
+})();
