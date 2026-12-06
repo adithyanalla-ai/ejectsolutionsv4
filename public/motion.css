@@ -252,3 +252,19 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .ind-tile:hover .more,.ind-tile:focus-within .more{transform:translateX(4px)}
 .ind-tile:hover .arr,.ind-tile:focus-within .arr{transform:translateX(6px)}
 @media(prefers-reduced-motion:reduce){.ind-tile .shot img,.ind-tile .more,.ind-tile .arr{transition:none}.ind-tile:hover .shot img,.ind-tile:focus-within .shot img{transform:none}}
+
+/* ===== Item 9: solution finder ===== */
+.fprog-wrap{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mute)}
+.fprog{appearance:none;-webkit-appearance:none;width:100%;max-width:320px;height:8px;border:0;border-radius:99px;background:var(--line);overflow:hidden;display:block}
+.fprog::-webkit-progress-bar{background:var(--line);border-radius:99px}
+.fprog::-webkit-progress-value{background:var(--y);border-radius:99px;transition:width var(--t-section) var(--ease)}
+.fprog::-moz-progress-bar{background:var(--y);border-radius:99px}
+.finder .check{padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:background-color var(--t-micro) var(--ease),border-color var(--t-micro) var(--ease),transform var(--t-micro) var(--ease)}
+.finder .check:hover{border-color:var(--ink)}
+.finder .check:has(input:checked){background:var(--cream);border-color:var(--ink);transform:translateX(4px)}
+.finder .check:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.finder fieldset{display:grid;gap:8px;border:0;padding:0}
+.motion .finder .result>*:not(:only-child){animation:f-in var(--t-reveal) var(--ease) both;animation-delay:calc(var(--n,0)*60ms)}
+@keyframes f-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.motion .finder .result>*{animation:none!important}.finder .check,.fprog::-webkit-progress-value{transition:none}}
+.finder .result>*:nth-child(1){--n:1}.finder .result>*:nth-child(2){--n:2}.finder .result>*:nth-child(3){--n:3}.finder .result>*:nth-child(4){--n:4}.finder .result>*:nth-child(5){--n:5}.finder .result>*:nth-child(6){--n:6}.finder .result>*:nth-child(7){--n:7}.finder .result>*:nth-child(8){--n:8}.finder .result>*:nth-child(9){--n:9}.finder .result>*:nth-child(10){--n:10}.finder .result>*:nth-child(11){--n:11}.finder .result>*:nth-child(12){--n:12}

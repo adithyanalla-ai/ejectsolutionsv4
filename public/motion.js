@@ -129,3 +129,21 @@
   }
   window.__ejectTicks.push(tick); tick();
 })();
+
+/* Item 9: finder progress */
+(function () {
+  document.querySelectorAll('[data-finder]').forEach(function (box) {
+    var form = box.querySelector('form'); if (!form) return;
+    var wrap = document.createElement('div'); wrap.className = 'fprog-wrap';
+    var pr = document.createElement('progress'); pr.className = 'fprog'; pr.max = 4; pr.value = 0; pr.setAttribute('aria-label', 'Questions answered');
+    var tx = document.createElement('span'); tx.setAttribute('aria-hidden', 'true'); wrap.append(pr, tx); box.insertBefore(wrap, box.firstChild);
+    var touched = {};
+    function upd() {
+      var n = 0; ['type', 'budget', 'timeline'].forEach(function (k) { if (touched[k]) n++; });
+      if (form.querySelector('[name=need]:checked')) n++;
+      pr.value = n; tx.textContent = n + ' of 4 answered';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name) touched[e.target.name] = true; upd(); });
+    upd();
+  });
+})();
