@@ -84,7 +84,7 @@
       if (e.isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched) btns[1].click(); touched = false; }, 900); }
     }), { threshold: 0.6 });
     io.observe(svg);
-  }
+  } else { btns[1].click(); touched = false; } // reduced motion: start on the final, connected state
 })();
 
 /* Item 3: Eject Path */
@@ -134,9 +134,7 @@
 (function () {
   document.querySelectorAll('[data-finder]').forEach(function (box) {
     var form = box.querySelector('form'); if (!form) return;
-    var wrap = document.createElement('div'); wrap.className = 'fprog-wrap';
-    var pr = document.createElement('progress'); pr.className = 'fprog'; pr.max = 4; pr.value = 0; pr.setAttribute('aria-label', 'Questions answered');
-    var tx = document.createElement('span'); tx.setAttribute('aria-hidden', 'true'); wrap.append(pr, tx); box.insertBefore(wrap, box.firstChild);
+    var pr = box.querySelector('.fprog'), tx = box.querySelector('.fprog-wrap span'); if (!pr || !tx) return;
     var touched = {};
     function upd() {
       var n = 0; ['type', 'budget', 'timeline'].forEach(function (k) { if (touched[k]) n++; });

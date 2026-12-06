@@ -194,7 +194,7 @@ const articlePage = (a: Article): Page => {
 const finderData = () => JSON.stringify(finderNeeds.map(([slug]) => { const s = serviceBySlug(slug); return [slug, s.name, finderFirstSteps[slug], s.summary]; }));
 
 const finderBlock = (): string =>
-  `<div class="finder" data-finder="${esc(finderData())}"><form><label>Business type<select name="type">${['Startup', 'Small business', 'Growing enterprise', 'Established organization', 'Individual professional', 'Student or researcher'].map((o) => `<option>${o}</option>`).join('')}</select></label>
+  `<div class="finder" data-finder="${esc(finderData())}"><div class="fprog-wrap"><progress class="fprog" max="4" value="0" aria-label="Questions answered"></progress><span aria-hidden="true">0 of 4 answered</span></div><form><label>Business type<select name="type">${['Startup', 'Small business', 'Growing enterprise', 'Established organization', 'Individual professional', 'Student or researcher'].map((o) => `<option>${o}</option>`).join('')}</select></label>
 <fieldset><legend>Challenges and priorities (pick any)</legend>${finderNeeds.map(([v, t]) => `<label class="check"><input type="checkbox" name="need" value="${v}"> ${t}</label>`).join('')}</fieldset>
 ${sel('budget', 'Budget range', budgetOptions)}${sel('timeline', 'Desired timeline', timelineOptions)}<button class="btn">Show recommendations</button></form>
 <div class="result" aria-live="polite"><p>Your rule-based recommendations will appear here.</p></div></div>`;

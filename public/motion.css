@@ -200,20 +200,20 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .sc-stage{display:none}
 @media(min-width:900px){
   .sc-item{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;padding:28px}
-  .motion-ready .showcase{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
-  .motion-ready .sc-stage{display:block;position:sticky;top:96px;height:min(560px,calc(100vh - 140px));border-radius:var(--r);overflow:hidden;background:var(--cream)}
-  .motion-ready .sc-panel{position:absolute;inset:0;opacity:0;transition:opacity var(--t-section) var(--ease)}
-  .motion-ready .sc-panel img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform var(--t-image) var(--ease)}
-  .motion-ready .sc-panel.on{opacity:1}.motion-ready .sc-panel.on img{transform:none}
-  .motion-ready .sc-big{position:absolute;left:24px;bottom:12px;font-weight:700;font-size:clamp(72px,9vw,140px);line-height:1;color:var(--y);-webkit-text-stroke:2px var(--ink);transform:translateY(24px);opacity:0;transition:transform var(--t-section) var(--ease),opacity var(--t-reveal) var(--ease)}
-  .motion-ready .sc-panel.on .sc-big{transform:none;opacity:1}
-  .motion-ready .sc-item{grid-template-columns:1fr}
-  .motion-ready .sc-item .sc-photo{display:none}
-  .motion-ready .sc-item.on{border-color:var(--ink);box-shadow:0 14px 36px #0000000f}
-  .motion-ready .sc-item.on .sc-num{color:var(--ink);background:var(--y);display:inline-block;padding:2px 12px;border-radius:99px}
+  .motion .showcase{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+  .motion .sc-stage{display:block;position:sticky;top:96px;height:min(560px,calc(100vh - 140px));border-radius:var(--r);overflow:hidden;background:var(--cream)}
+  .motion .sc-panel{position:absolute;inset:0;opacity:0;transition:opacity var(--t-section) var(--ease)}
+  .motion .sc-panel img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform var(--t-image) var(--ease)}
+  .motion .sc-panel.on{opacity:1}.motion .sc-panel.on img{transform:none}
+  .motion .sc-big{position:absolute;left:24px;bottom:12px;font-weight:700;font-size:clamp(72px,9vw,140px);line-height:1;color:var(--y);-webkit-text-stroke:2px var(--ink);transform:translateY(24px);opacity:0;transition:transform var(--t-section) var(--ease),opacity var(--t-reveal) var(--ease)}
+  .motion .sc-panel.on .sc-big{transform:none;opacity:1}
+  .motion .sc-item{grid-template-columns:1fr}
+  .motion .sc-item .sc-photo{display:none}
+  .motion .sc-item.on{border-color:var(--ink);box-shadow:0 14px 36px #0000000f}
+  .motion .sc-item.on .sc-num{color:var(--ink);background:var(--y);display:inline-block;padding:2px 12px;border-radius:99px}
 }
 @media(prefers-reduced-motion:reduce){.sc-panel,.sc-big,.sc-panel img{transition:none!important}}
-@media(min-width:900px){.motion-ready .sc-panel .shot{height:100%;margin:0;border-radius:0;aspect-ratio:auto;overflow:hidden}.motion-ready .sc-panel .shot img{aspect-ratio:auto}.motion-ready .sc-big{z-index:1;-webkit-text-stroke:2px var(--ink);text-shadow:0 2px 0 #fff6}}
+@media(min-width:900px){.motion .sc-panel .shot{height:100%;margin:0;border-radius:0;aspect-ratio:auto;overflow:hidden}.motion .sc-panel .shot img{aspect-ratio:auto}.motion .sc-big{z-index:1;-webkit-text-stroke:2px var(--ink);text-shadow:0 2px 0 #fff6}}
 
 /* ===== Item 6: proof of work as visual hero ===== */
 .proof-hero{display:grid;gap:28px;align-items:center;margin:8px 0 6px}
@@ -318,3 +318,6 @@ footer .fbrand img{transition:transform var(--t-image) var(--ease)}
 @media(prefers-reduced-motion:reduce){.motion-ready #closing{background:var(--y)}.motion-ready #closing::before{display:none}.motion-ready footer .fbrand img{transform:none}}
 .card.feat,.tile,.post{will-change:auto}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover,.post:hover,.card.feat:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0000001a}}
+
+html:not(.js) .fprog-wrap{display:none}
+.fprog-wrap{min-height:20px}
