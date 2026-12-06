@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { articles } from '../src/content/articles.ts';
@@ -159,4 +160,40 @@ test('Google verification slot is empty by default', () => {
 test('sitemap list matches indexable pages', () => {
   assert.equal(indexable.length, pages.length - 1);
   for (const p of indexable) assert.match(p.lastmod, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('motion: boot script is synchronous in <head>, motion.css linked, no inline scripts except JSON-LD', () => {
+  for (const [path, h] of html) {
+    const head = h.slice(0, h.indexOf('</head>'));
+    assert.ok(head.includes('<link rel="stylesheet" href="/motion.css">'), `${path} motion.css`);
+    assert.ok(head.includes('<script src="/boot.js"></script>'), `${path} boot.js sync in head`);
+    assert.ok(h.includes('<script src="/motion.js" defer></script>'), `${path} motion.js deferred`);
+    for (const m of h.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)) assert.ok(/application\/ld\+json/.test(m[1]), `${path} inline script`);
+  }
+});
+
+test('motion: hidden initial states exist only behind JS/motion classes', () => {
+  const css = readFileSync(join(root, 'public/motion.css'), 'utf8').replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  const allowed = /\.motion|details|header::before|\.dot|\.wa-sticky|\.path|\.rm-big|\.sc-/;
+  for (const m of css.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
+    if (!/(^|[;\s])opacity:0(?![.\d])|visibility:hidden/.test(m[2])) continue;
+    assert.ok(allowed.test(m[1]), `ungated hidden state: ${m[1].trim()}`);
+  }
+  assert.ok(/prefers-reduced-motion:\s*reduce/.test(css));
+});
+
+test('motion: 350+ is in the static HTML of the proof counter and JS stays under 60 KB gzipped', () => {
+  for (const p of ['/', '/about', '/services/education-marketing']) {
+    assert.ok(/<span class="bignum" data-count="350"><span class="n">350\+<\/span><\/span>/.test(html.get(p)!), p);
+  }
+  let total = 0;
+  for (const f of ['boot.js', 'app.js', 'motion.js']) total += gzipSync(readFileSync(join(root, 'public', f))).length;
+  assert.ok(total < 60 * 1024, `JS gzip ${total}`);
+  for (const [path, h] of html) { const i = h.indexOf('id="proof-of-work"'); if (i > -1) assert.ok(!/\bverified\b/i.test(plain(h.slice(i, h.indexOf('</section>', i)))), `${path} must not call the proof verified`); }
+});
+
+test('motion: fonts stay Poppins 600/700 only in the motion layer', () => {
+  const css = readFileSync(join(root, 'public/motion.css'), 'utf8');
+  for (const m of css.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(['600', '700'].includes(m[1]), `weight ${m[1]}`);
+  assert.ok(!/font-family:(?!var\(--font\))/.test(css.replace(/font-family:var\(--font\)/g, '')) );
 });

@@ -1,3 +1,4 @@
+import { serviceArt } from './art.ts';
 import { articles, articleBySlug } from '../content/articles.ts';
 import type { Article } from '../content/articles.ts';
 import { industries, hyderabadPage } from '../content/landing.ts';
@@ -37,6 +38,9 @@ const faqLd = (faqs: [string, string][]) => ({
 
 const serviceCard = (s: Service): string =>
   `<article class="card tile ${s.tint}">${photo(s.image, s.alt)}<h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} →</a></article>`;
+const showcase = (list: Service[]): string =>
+  `<div class="showcase"><div class="sc-stage" aria-hidden="true">${list.map((s, i) => `<div class="sc-panel${i ? '' : ' on'}" data-i="${i}">${photo(s.image, s.alt)}<span class="sc-big">0${i + 1}</span></div>`).join('')}</div>` +
+  `<ol class="sc-list">${list.map((s, i) => `<li class="sc-item${i ? '' : ' on'}" data-i="${i}"><div class="sc-photo">${photo(s.image, s.alt)}</div><div><span class="sc-num">0${i + 1}</span><h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} →</a></div><div class="sc-art">${serviceArt(s.slug)}</div></li>`).join('')}</ol></div>`;
 const serviceGrid = (list: Service[]): string => `<div class="cards">${list.map(serviceCard).join('')}</div>`;
 
 const readMins = (a: Article) => Math.max(1, Math.round(words(plain(md(a.body))) / 200));
@@ -52,7 +56,7 @@ const ctaBand = (title: string, text: string, wa: string, formLabel = 'Send an e
 
 export const proofBlock = (): string =>
   sec('cream proof', `<!-- Confirm written permission to name PP Savani University and keep supporting records (admission data, campaign reports) before publishing. -->
-${heading('Proof of work', proof.statement)}<ul class="proofgrid"><li><span class="k">The challenge</span><b>${esc(proof.challenge)}</b></li><li><span class="k">The approach</span><b>${esc(proof.approach)}</b></li><li><span class="k">The outcome</span><b>${esc(proof.outcome)}</b></li></ul><p class="row"><a class="btn" href="${waLink(proof.waText)}">${esc(proof.button)}</a></p><p class="fine">${esc(proof.note)}</p>`, 'proof-of-work');
+${heading('Proof of work', proof.statement)}<div class="proof-hero"><div class="bigstat" aria-hidden="true"><span class="bignum" data-count="350"><span class="n">350+</span></span><span class="biglabel">admissions<br>PP Savani University</span></div><ul class="proofgrid">${([['The challenge', proof.challenge], ['The approach', proof.approach], ['The outcome', proof.outcome]] as const).map(([k, v], i) => `<li data-rv="up" style="--i:${i}"><span class="k">${k}</span><b>${esc(v)}</b></li>`).join('')}</ul></div><p class="row"><a class="btn" href="${waLink(proof.waText)}">${esc(proof.button)}</a></p><p class="fine">${esc(proof.note)}</p>`, 'proof-of-work');
 
 export const domainsStrip = (): string =>
   sec('', `${heading('Experience across domains', experienceLine)}<ul class="chips">${domains.map((d) => `<li>${d.href ? `<a class="chip" href="${d.href}">${esc(d.name)}</a>` : `<span class="chip">${esc(d.name)}</span>`}</li>`).join('')}</ul><p class="fine">This describes our experience, not a client list.</p>`, 'domains');
@@ -86,6 +90,18 @@ ${sel('budget', 'Budget range', budgetOptions)}${sel('timeline', 'Project timeli
 const applyForm = (role: string) =>
   `<form class="form" data-form method="post" action="/api/application" enctype="multipart/form-data"><input type="hidden" name="role" value="${role}">${contactFields}${area('skills', 'Skills')}${area('experience', 'Experience', false)}
 <p>After WhatsApp opens, attach your resume in the chat before or after sending.</p>${consent}<button class="btn" type="submit">Send application</button>${status}</form>`;
+
+
+/** Before/after illustration: disconnected sheets, cards and chat bubbles that drift into one connected set of nodes. No names, no numbers. */
+const baArt = (): string => {
+  const card = '<rect x="-50" y="-32" width="100" height="64" rx="12"/><circle cx="-28" cy="-8" r="8" class="y"/><path d="M-12 -12h46M-12 0h30M-34 14h68"/>';
+  const sheet = '<rect x="-50" y="-32" width="100" height="64" rx="8"/><path d="M-50 -12h100M-50 8h100M-16 -32v64M18 -32v64"/><rect x="-50" y="-32" width="100" height="20" rx="8" class="y"/>';
+  const bubble = '<path d="M-50 -26a10 10 0 0 1 10-10h80a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-52l-18 16v-16h-10a10 10 0 0 1-10-10z"/><path d="M-32 -16h50M-32 -2h30"/>';
+  const items = [card, sheet, bubble, card, sheet, bubble];
+  const after = [[110, 70], [110, 210], [320, 36], [320, 244], [530, 70], [530, 210]];
+  const lines = after.map(([x, y], i) => `<path class="cn" pathLength="1" style="--i:${i}" d="M320 140L${x} ${y}"/>`).join('');
+  return `<g class="lines">${lines}</g>${items.map((it, i) => `<g class="it i${i + 1}"><g class="sh">${it}</g></g>`).join('')}<g transform="translate(320 140)"><g class="hub"><circle r="26"/><circle r="9" class="d"/></g></g>`;
+};
 
 /* ---------- page builders ---------- */
 
@@ -178,7 +194,7 @@ const articlePage = (a: Article): Page => {
 const finderData = () => JSON.stringify(finderNeeds.map(([slug]) => { const s = serviceBySlug(slug); return [slug, s.name, finderFirstSteps[slug], s.summary]; }));
 
 const finderBlock = (): string =>
-  `<div class="finder" data-finder="${esc(finderData())}"><form><label>Business type<select name="type">${['Startup', 'Small business', 'Growing enterprise', 'Established organization', 'Individual professional', 'Student or researcher'].map((o) => `<option>${o}</option>`).join('')}</select></label>
+  `<div class="finder" data-finder="${esc(finderData())}"><div class="fprog-wrap"><progress class="fprog" max="4" value="0" aria-label="Questions answered"></progress><span aria-hidden="true">0 of 4 answered</span></div><form><label>Business type<select name="type">${['Startup', 'Small business', 'Growing enterprise', 'Established organization', 'Individual professional', 'Student or researcher'].map((o) => `<option>${o}</option>`).join('')}</select></label>
 <fieldset><legend>Challenges and priorities (pick any)</legend>${finderNeeds.map(([v, t]) => `<label class="check"><input type="checkbox" name="need" value="${v}"> ${t}</label>`).join('')}</fieldset>
 ${sel('budget', 'Budget range', budgetOptions)}${sel('timeline', 'Desired timeline', timelineOptions)}<button class="btn">Show recommendations</button></form>
 <div class="result" aria-live="polite"><p>Your rule-based recommendations will appear here.</p></div></div>`;
@@ -187,22 +203,23 @@ const homePage = (): Page => {
   const wa = 'Hello Eject Solutions, I would like to discuss my business.';
   const latest = articles.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const main =
-    `<section class="hero cream"><div class="wrap split"><div><p class="eyebrow">Digital marketing, software and automation in Hyderabad</p><h1>You bring the challenges.<br>We build the <mark>possibilities.</mark></h1>
-<p class="lead">Running a business is complicated enough. Technology shouldn't make it harder. We bring together intelligent automation, powerful software, creative marketing and the right people to help your business move forward with confidence.</p>
-<p class="row"><a class="btn" href="/start">Let's Solve Your Challenge ↗</a><a class="btn ghost" href="/solutions">Explore Our Solutions →</a></p></div>
-<div>${photo('hero', 'Three colleagues collaborating around a laptop', { hero: true })}<ul class="tags"><li>${icon('pin')}Based in Hyderabad</li><li>${icon('link')}Working across India</li><li>${icon('users')}Technology, marketing and people</li><li>${icon('check')}Plain-language reporting</li></ul></div></div></section>` +
-    sec('soft', `${heading('Sounds familiar?', 'Behind every business challenge is a person trying to make things work better.')}<div class="bubbles">${challenges.map((c) => `<details name="challenge"><summary>“${esc(c.q)}”</summary><p>${esc(c.a)}</p><p>${c.services.map((s) => `<a class="chip" href="/services/${s}">${esc(serviceBySlug(s).name)}</a>`).join('')}</p><a class="btn" href="/contact?service=${c.service}">Talk this through</a></details>`).join('')}</div>`) +
-    sec('', `${heading('Everything your business needs to move forward.')}${serviceGrid(services)}`, 'services') +
+    `<section class="hero hero-home cream"><div class="wrap split"><div class="hero-copy"><p class="eyebrow">Digital marketing, software and automation in Hyderabad</p><h1 class="split-lines"><span class="ln"><span>You bring the challenges.</span></span> <span class="ln"><span>We build the <mark>possibilities.</mark></span></span></h1>
+<p class="lead hero-lead">Running a business is complicated enough. Technology shouldn't make it harder. We bring together intelligent automation, powerful software, creative marketing and the right people to help your business move forward with confidence.</p>
+<p class="row hero-cta"><a class="btn" href="/start">Let's Solve Your Challenge</a><a class="btn ghost" href="/solutions">Explore Our Solutions</a></p></div>
+<div class="hero-stage"><svg class="blobs" viewBox="0 0 560 480" aria-hidden="true" focusable="false"><path class="b1" d="M96 104c58-70 190-82 262-36 76 49 142 36 166 120 22 82-34 126-62 188-34 76-132 104-218 82C146 436 52 388 38 296c-10-66-30-120 58-192z"/><path class="b2" d="M312 20c62-6 118 28 130 80 10 44-26 70-70 70s-96 8-124-30c-30-42-8-114 64-120z"/><circle class="b3" cx="70" cy="410" r="38"/></svg><div class="hero-photo">${photo('hero', 'Three colleagues collaborating around a laptop', { hero: true })}</div><ul class="tags"><li>${icon('pin')}Based in Hyderabad</li><li>${icon('link')}Working across India</li><li>${icon('users')}Technology, marketing and people</li><li>${icon('check')}Plain-language reporting</li></ul></div></div></section>` +
+    `<div class="path-zone" data-path><svg class="path-rail" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="track" x1="12" y1="0" x2="12" y2="100" vector-effect="non-scaling-stroke"/><line class="fill" x1="12" y1="0" x2="12" y2="100" vector-effect="non-scaling-stroke"/></svg>` + sec('soft', `${heading('Sounds familiar?', 'Behind every business challenge is a person trying to make things work better.')}<div class="bubbles">${challenges.map((c, i) => `<details name="challenge" data-rv="up" style="--i:${i}"><summary><span class="hl">“${esc(c.q)}”</span></summary><p>${esc(c.a)}</p><p>${c.services.map((s) => `<a class="chip" href="/services/${s}">${esc(serviceBySlug(s).name)}</a>`).join('')}</p><a class="btn" href="/contact?service=${c.service}">Talk this through</a></details>`).join('')}</div>`, 'challenges') +
+    sec('', `${heading('Everything your business needs to move forward.')}${showcase(services)}`, 'services') +
     proofBlock() + domainsStrip() +
     sec('soft', `${heading('Not sure where to start?')}${finderBlock()}`) +
     sec('', `${heading('Imagine a better way to work.', 'A typical shift in how enquiries and follow-up are handled.')}<div class="toggle" data-toggle><button type="button" aria-pressed="true">Before</button><button type="button" aria-pressed="false">With Eject Solutions</button></div>
-<ul class="compare before">${beforeAfter.before.map((x) => `<li>${x}</li>`).join('')}</ul><ul class="compare after" hidden>${beforeAfter.after.map((x) => `<li>${x}</li>`).join('')}</ul>`) +
-    sec('cream', `<div class="split"><div><div class="head"><h2>Real people. Real understanding. Real solutions.</h2></div><p>Every business has a story, a set of challenges and ambitions for the future. We believe the right solutions begin with understanding those ambitions.</p><p>We don't believe in technology for the sake of technology. We believe in making work simpler, decisions clearer and growth more achievable.</p><a class="btn ghost" href="/about">About Us</a></div><div>${photo('brand-story', 'Consultant listening to a business owner', { caption: 'We listen first' })}<p class="script">People first.<br>Technology with purpose.</p></div></div>`) +
-    sec('', `${heading('From your first conversation to your next breakthrough.')}<div class="banner">${photo('how-we-work', 'Team arranging notes on a glass wall')}</div><ol class="timeline">${timeline.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`) +
+<div class="ba"><svg class="ba-art" viewBox="0 0 640 280" aria-hidden="true" focusable="false">${baArt()}</svg><p class="ba-label" aria-live="polite"><span class="b-txt">Everything disconnected.</span><span class="a-txt">Everything connected: enquiries, follow-up, data and reporting in one flow.</span></p></div>
+<ul class="compare before">${beforeAfter.before.map((x) => `<li>${x}</li>`).join('')}</ul><ul class="compare after">${beforeAfter.after.map((x) => `<li>${x}</li>`).join('')}</ul>`, 'transformation') +
+    sec('cream people', `<div class="split"><div class="people-copy"><div class="head"><h2>Real people. Real understanding. Real solutions.</h2></div><p data-rv="up" style="--i:0">Every business has a story, a set of challenges and ambitions for the future. We believe the right solutions begin with understanding those ambitions.</p><p data-rv="up" style="--i:1">We don't believe in technology for the sake of technology. We believe in making work simpler, decisions clearer and growth more achievable.</p><p class="script"><span data-rv="up" style="--i:2">People first.</span><br><span data-rv="up" style="--i:3">Technology with purpose.</span></p><a class="btn ghost" href="/about">About Us</a></div><div class="people-photo" data-rv="mask">${photo('brand-story', 'Consultant listening to a business owner', { caption: 'We listen first' })}</div></div>`) +
+    sec('', `${heading('From your first conversation to your next breakthrough.')}<div class="roadmap"><div class="rm-visual"><div class="banner">${photo('how-we-work', 'Team arranging notes on a glass wall')}</div><div class="rm-big" aria-hidden="true">${timeline.map(([t], i) => `<span${i ? '' : ' class="on"'}><b>0${i + 1}</b>${t}</span>`).join('')}</div></div><ol class="timeline" data-roadmap>${timeline.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div>`, 'process') +
     sec('soft', `${heading('A partner, not just another service provider.')}<div class="why">${why.map((w, i) => `<div><span>0${i + 1}</span>${w}</div>`).join('')}</div>`) +
     sec('', `${heading('Ideas that help you move forward.')}<div class="cards three">${latest.map(articleCard).join('')}</div><p class="row"><a class="btn ghost" href="/blog">Read all articles</a></p>`, 'latest') +
     faqBlock(homeFaqs, 'Questions, answered.') +
-    `<section class="yellow cta"><div class="wrap reveal"><div class="split"><div><h2 class="huge">Your next breakthrough starts with a conversation.</h2><p>Tell us what's holding your business back. Together, we'll explore what comes next.</p><p class="row"><a class="btn dark" href="/start">You Reveal. We Resolve. ↗</a><a class="btn ghost" href="${waLink(wa)}">Connect on WhatsApp</a></p></div>${shortForm('home-cta', 'What is holding your business back?', 'Start the conversation')}</div></div></section>`;
+    `<section class="yellow cta" id="closing"><div class="wrap reveal"><div class="split"><div><p class="tagline-big"><span data-rv="up" style="--i:0">You Reveal.</span> <span data-rv="up" style="--i:2">We Resolve.</span></p><h2 class="huge">Your next breakthrough starts with a conversation.</h2><p>Tell us what's holding your business back. Together, we'll explore what comes next.</p><p class="row" data-rv="pop" style="--i:4"><a class="btn dark" href="/start">You Reveal. We Resolve.</a><a class="btn ghost" href="${waLink(wa)}">Connect on WhatsApp</a></p></div>${shortForm('home-cta', 'What is holding your business back?', 'Start the conversation')}</div></div></section></div>`;
   return {
     path: '/', title: 'Eject Solutions: Digital Marketing & Software, Hyderabad',
     description: 'Hyderabad team for WhatsApp automation, SEO, websites, custom software, security, social media, HR and admissions marketing. You Reveal, We Resolve.',
@@ -221,7 +238,7 @@ const servicesIndex = (): Page =>
     domainsStrip() + ctaBand('Not sure which service you need?', 'Use the solution finder or message us, and we will point you to the right starting place.', 'Hello Eject Solutions, I am not sure which service I need.', 'Open the solution finder', '/solutions'));
 
 const industriesIndex = (): Page => {
-  const cards = industries.map((l) => `<article class="card tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><a class="more" href="/industries/${l.slug}">Marketing for ${esc(l.name.toLowerCase())} →</a></article>`).join('');
+  const cards = industries.map((l) => `<article class="card tile ind-tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><a class="more" href="/industries/${l.slug}"><span>Marketing for ${esc(l.name.toLowerCase())}</span> <span class="arr" aria-hidden="true">→</span></a></article>`).join('');
   const hy = `<article class="card tile cream">${photo('hero', hyderabadPage.alt)}<h2>Hyderabad and across India</h2><p>Where we are based, how we work with local businesses and how we serve teams elsewhere in India.</p><a class="more" href="/${hyderabadPage.slug}">Where we work →</a></article>`;
   return simple('/industries', 'Industries We Serve | Eject Solutions', 'Digital marketing and software for education, healthcare, real estate, retail, professional services and startups in Hyderabad and across India.', 'Industries',
     sec('', `<div class="head"><h1>Industries we serve</h1><p class="lead">Each sector has its own customers, rules and seasons. Pick yours to see how we would approach it.</p></div><div class="cards">${cards}${hy}</div>`) + domainsStrip());

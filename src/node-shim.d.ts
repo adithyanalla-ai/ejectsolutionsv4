@@ -10,6 +10,9 @@ declare module 'node:fs' {
   export function readdirSync(path: string, opts?: { recursive?: boolean }): string[];
   export function statSync(path: string): { isDirectory(): boolean; size: number };
 }
+declare module 'node:zlib' {
+  export function gzipSync(b: Uint8Array | string): { length: number };
+}
 declare module 'node:path' {
   export function join(...p: string[]): string;
   export function dirname(p: string): string;

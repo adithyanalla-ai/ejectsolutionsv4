@@ -27,6 +27,13 @@ npm run typecheck   # tsc (uses a small ambient shim, src/node-shim.d.ts, so @ty
 
 Node 22.18 or newer is needed so TypeScript runs without a flag.
 
+## Motion layer
+Files: `public/boot.js` (sync, adds `js`, and `motion` unless reduced motion is requested), `public/motion.css` (tokens, reveals, effects), `public/motion.js` (deferred; IntersectionObserver, one rAF scroll loop, counters), `src/lib/art.ts` (nine service SVGs). No library: GSAP was not needed, so there is nothing to vendor and the CSP is unchanged.
+- Content is never hidden without JS: hidden start states exist only under `.motion-ready` (added by motion.js after on-screen content is marked visible) or `.motion`.
+- Reduced motion, or no JS, shows the final state of everything. The `350+` figure is in the HTML and animates only when motion is allowed.
+- Desktop-only (900px and up): pinned services stage, Eject Path rail, process roadmap line, hero parallax.
+- Tokens are CSS variables at the top of `motion.css` (`--ease`, `--t-micro`, `--t-reveal`, `--t-section`, `--t-image`, `--stagger`).
+
 ## Deploying to Vercel
 
 `vercel.json` sets `buildCommand` to `node scripts/export.ts` and `outputDirectory` to `dist`, with clean URLs and the existing security headers. Vercel's project must use Node 22.x (Project Settings, General, Node.js Version). `dist/` is not committed.
