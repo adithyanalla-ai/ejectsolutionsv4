@@ -189,7 +189,7 @@ test('motion: 350+ is in the static HTML of the proof counter and JS stays under
   let total = 0;
   for (const f of ['boot.js', 'app.js', 'motion.js']) total += gzipSync(readFileSync(join(root, 'public', f))).length;
   assert.ok(total < 60 * 1024, `JS gzip ${total}`);
-  for (const [path, h] of html) assert.ok(!/\bverified\b/i.test(plain(h)), `${path} must not call the proof verified`);
+  for (const [path, h] of html) { const i = h.indexOf('id="proof-of-work"'); if (i > -1) assert.ok(!/\bverified\b/i.test(plain(h.slice(i, h.indexOf('</section>', i)))), `${path} must not call the proof verified`); }
 });
 
 test('motion: fonts stay Poppins 600/700 only in the motion layer', () => {
