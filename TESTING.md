@@ -38,6 +38,15 @@ Run against the generated HTML in-process (`tests/site.test.ts`):
 - Home page, 3 local runs: CLS about 0.02 on desktop 1440 and 0 on mobile 390; LCP 230 to 370 ms (local server, no network throttling, so not comparable to field data). One residual 0.019 shift near the FAQ section was seen during scripted fast scrolling and not isolated.
 - Lighthouse was not run.
 
+## Visual and motion fixes (second pass; Chromium, local server)
+- Hero: eyebrow, headline lines, paragraph, buttons (70 ms stagger), photo and shape, then the four chips popping one by one, about 1.4 s in total. Frames captured at 0, 400, 800 and 1600 ms at 360, 390, 768, 1024, 1440 and 1920 wide and looked at (1440 and 390 inspected closely).
+- "Real people": a real bug was found and fixed. The photo wrapper was clipped to nothing until revealed, so IntersectionObserver never saw it and it stayed blank. The clip now sits on the child. Layout checked at 1440, 1024 and 390.
+- Eject Path: now starts at the top of the hero and ends at the bottom of the closing section, inside `<main>`, clipped to its own box, 35% reading line, round caps with start and end dots, dots on the section headings, re-measured on resize, load, image load and wrapper resize. Measured at 1440: top 0 px, bottom 0 px from the edges of `<main>`; hidden below 1100 px; fully drawn and static with reduced motion; absent with JavaScript off.
+- Links: underline is painted on inline text only. Over all 42 pages at the six widths, no link with an animated underline is wider than its text, and none is non-inline. Buttons have no underline. Footer lists are `ul` and `li` with inline links.
+- Spacing: every button row that has a following element has at least 24 px before it, on all 42 pages at the six widths.
+- 42 pages at the six widths: no horizontal overflow, no console errors. JavaScript disabled and reduced motion: all text visible. Forms still open WhatsApp on the settings number.
+- Not measured: Lighthouse, Safari, Firefox, screen readers.
+
 ## Not tested
 
 - The live Vercel deployment (this was only served locally).

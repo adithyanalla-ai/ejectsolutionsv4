@@ -1,5 +1,5 @@
 /* Eject Solutions: yellow and ivory, Poppins 600/700 only. */
-:root{--y:#FFC914;--ivory:#FAF9F6;--cream:#FFF5D6;--ink:#171717;--mute:#595d64;--line:#E5E2DB;--font:"Poppins",sans-serif;--r:22px;--gap:20px;--pad:clamp(40px,5.5vw,72px)}
+:root{--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--y:#FFC914;--ivory:#FAF9F6;--cream:#FFF5D6;--ink:#171717;--mute:#595d64;--line:#E5E2DB;--font:"Poppins",sans-serif;--r:22px;--gap:20px;--pad:clamp(40px,5.5vw,72px)}
 *,::before,::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
@@ -39,8 +39,8 @@ button{font-weight:700}
 .ghost{background:transparent;border-color:var(--ink)}.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .dark:focus-visible{outline-color:#1d4ed8}
 .link{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;text-align:left;font:inherit}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 0}
-.more{margin-top:auto;padding-top:10px;font-weight:700;text-underline-offset:4px}
+.row,.btn-row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin:var(--space-3) 0 0}.btn-row+*{margin-top:var(--space-3)}.note{font-size:13px;color:var(--mute)}
+.more{font-weight:700}.more-row{margin:auto 0 0;padding-top:10px}
 
 /* layout helpers */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.split.top{align-items:start}.split>*{min-width:0}
@@ -87,7 +87,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 .proofgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-bottom:6px}
 .proofgrid li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
 .proofgrid .k{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}.proofgrid b{font-size:clamp(20px,2vw,26px);line-height:1.3}
-.proof .row{margin-top:22px}.proof .fine,.cream .fine{color:#4b4f56}
+.proof .btn-row{margin-top:var(--space-3)}.proof .fine,.cream .fine{color:#4b4f56}
 .cta-box{margin-top:36px;background:var(--cream);border-color:#f0dfa0}
 .cta .split{align-items:center}.cta .row{margin:0;justify-content:flex-end}.cta p{margin-bottom:0}
 
@@ -129,8 +129,8 @@ form label,fieldset{display:grid;gap:5px;font-weight:600;font-size:14px;margin-b
 input,select,textarea{font:600 16px var(--font);padding:12px;border:1px solid #8f9298;border-radius:10px;width:100%;min-width:0;background:#fff;color:var(--ink)}
 .check{display:flex!important;gap:10px;align-items:flex-start;min-height:28px}.check input{width:20px;height:20px;flex:none;margin-top:3px}
 .form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px);max-width:720px;width:100%}
-.hp{position:absolute!important;left:-9999px}.status{font-weight:700;margin-top:12px}.form .btn{width:100%}.form .row .btn{width:auto}
-.contact{display:grid;gap:4px;margin-top:18px}.contact a,.contact span{overflow-wrap:anywhere}
+.hp{position:absolute!important;left:-9999px}.status{font-weight:700;margin-top:var(--space-2)}.form .btn{width:100%}.form .row .btn{width:auto}
+.contact{margin-top:var(--space-3);line-height:2}.contact a,.contact span{overflow-wrap:anywhere}.contact span{display:block;line-height:1.6}
 .step h2{font-size:24px}dl dt{font-weight:700}dl dd{margin-bottom:8px;overflow-wrap:anywhere}
 .prose .wrap,section.prose .wrap{max-width:760px}.notice{background:var(--cream);border-left:4px solid var(--y);padding:12px 14px;border-radius:0 10px 10px 0}
 table{width:100%;border-collapse:collapse}
@@ -139,7 +139,7 @@ table{width:100%;border-collapse:collapse}
 footer{background:#fff;border-top:1px solid var(--line);padding:52px 0 24px;font-size:14px}
 .foot{display:grid;grid-template-columns:1.3fr 1.2fr 1fr 1fr;gap:32px;align-items:start}
 .foot h2{font-size:16px;margin-bottom:10px}.foot nav,.foot address,.fbrand{min-width:0}
-.foot a,.foot .link{display:block;padding:4px 0;overflow-wrap:anywhere}.foot address{display:grid;margin-top:8px}.foot address span{padding:4px 0;color:var(--mute)}
+.foot ul{list-style:none;margin:0;padding:0}.foot li{padding:4px 0}.foot a,.foot .link{display:inline;overflow-wrap:anywhere}.foot address{display:block;margin-top:8px;line-height:2}.foot address span{display:block;padding:4px 0;color:var(--mute);line-height:1.6}
 .closing{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}.closing p:first-child{font:700 22px/1.3 var(--font);margin-bottom:6px}.closing .small{font-size:13px;margin:0}.closing a{display:inline}
 
 /* sticky whatsapp (mobile), cookie */
@@ -167,7 +167,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:52px 0 24px;font
 @media(max-width:640px){
   body{font-size:15px}section{padding:40px 0}.hero{padding:28px 0 40px}
   .cards,.cards.two,.proofgrid,.why,.tiles4,.compare,.bubbles,.foot{grid-template-columns:1fr}.proofgrid li:last-child{grid-column:auto}
-  .row{flex-direction:column;align-items:stretch}.row .btn,.form .row .btn,.result>.btn{width:100%}.result>.btn{display:flex;margin-top:12px}
+  .row{flex-direction:column;align-items:stretch}.row .btn,.form .row .btn,.result>.btn{width:100%}.result>.btn{display:flex;margin-top:var(--space-2)}
   .toggle{display:flex;width:100%}.toggle button{flex:1}.card{padding:20px}.lead{font-size:16px}.why div{min-height:0}
   .closing p:first-child{font-size:19px}
 }
