@@ -17,8 +17,8 @@
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   const runCount = (el) => {
     const n = counters.get(el); if (!n) return; counters.delete(el);
-    const out = $('.n', el), t0 = performance.now(), dur = 1500;
-    const step = (now) => { const p = Math.min(1, (now - t0) / dur); out.textContent = String(Math.round(n * ease(p))); if (p < 1) requestAnimationFrame(step); else out.textContent = String(n); };
+    const out = $('.n', el), sfx = el.dataset.suffix || '+', t0 = performance.now(), dur = 1500;
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur); out.textContent = Math.round(n * ease(p)) + (p < 1 ? '' : sfx); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
   const show = (el) => { el.classList.add('in'); if (el.hasAttribute('data-count')) runCount(el); };

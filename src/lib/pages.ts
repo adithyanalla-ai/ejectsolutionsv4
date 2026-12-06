@@ -56,7 +56,7 @@ const ctaBand = (title: string, text: string, wa: string, formLabel = 'Send an e
 
 export const proofBlock = (): string =>
   sec('cream proof', `<!-- Confirm written permission to name PP Savani University and keep supporting records (admission data, campaign reports) before publishing. -->
-${heading('Proof of work', proof.statement)}<ul class="proofgrid"><li><span class="k">The challenge</span><b>${esc(proof.challenge)}</b></li><li><span class="k">The approach</span><b>${esc(proof.approach)}</b></li><li><span class="k">The outcome</span><b>${esc(proof.outcome)}</b></li></ul><p class="row"><a class="btn" href="${waLink(proof.waText)}">${esc(proof.button)}</a></p><p class="fine">${esc(proof.note)}</p>`, 'proof-of-work');
+${heading('Proof of work', proof.statement)}<div class="proof-hero"><div class="bigstat" aria-hidden="true"><span class="bignum" data-count="350"><span class="n">350+</span></span><span class="biglabel">admissions<br>PP Savani University</span></div><ul class="proofgrid">${([['The challenge', proof.challenge], ['The approach', proof.approach], ['The outcome', proof.outcome]] as const).map(([k, v], i) => `<li data-rv="up" style="--i:${i}"><span class="k">${k}</span><b>${esc(v)}</b></li>`).join('')}</ul></div><p class="row"><a class="btn" href="${waLink(proof.waText)}">${esc(proof.button)}</a></p><p class="fine">${esc(proof.note)}</p>`, 'proof-of-work');
 
 export const domainsStrip = (): string =>
   sec('', `${heading('Experience across domains', experienceLine)}<ul class="chips">${domains.map((d) => `<li>${d.href ? `<a class="chip" href="${d.href}">${esc(d.name)}</a>` : `<span class="chip">${esc(d.name)}</span>`}</li>`).join('')}</ul><p class="fine">This describes our experience, not a client list.</p>`, 'domains');
