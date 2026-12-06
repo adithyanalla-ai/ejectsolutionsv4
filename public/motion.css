@@ -268,3 +268,25 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 @keyframes f-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.motion .finder .result>*{animation:none!important}.finder .check,.fprog::-webkit-progress-value{transition:none}}
 .finder .result>*:nth-child(1){--n:1}.finder .result>*:nth-child(2){--n:2}.finder .result>*:nth-child(3){--n:3}.finder .result>*:nth-child(4){--n:4}.finder .result>*:nth-child(5){--n:5}.finder .result>*:nth-child(6){--n:6}.finder .result>*:nth-child(7){--n:7}.finder .result>*:nth-child(8){--n:8}.finder .result>*:nth-child(9){--n:9}.finder .result>*:nth-child(10){--n:10}.finder .result>*:nth-child(11){--n:11}.finder .result>*:nth-child(12){--n:12}
+
+/* ===== Item 10: process roadmap ===== */
+.rm-big{display:none}
+@media(min-width:900px){
+  .roadmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .rm-visual{position:sticky;top:96px}
+  .rm-visual .banner{margin:0}
+  .motion-ready .rm-big{display:block;position:absolute;left:20px;bottom:16px;height:150px;width:calc(100% - 40px);pointer-events:none}
+  .motion-ready .rm-big span{position:absolute;left:0;bottom:0;display:flex;align-items:baseline;gap:14px;font-weight:700;font-size:28px;color:var(--ink);background:var(--y);padding:6px 20px 6px 16px;border-radius:99px;opacity:0;transform:translateY(16px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-section) var(--ease)}
+  .motion-ready .rm-big b{font-size:44px;line-height:1}
+  .motion-ready .rm-big span.on{opacity:1;transform:none}
+  .rm-visual .banner{position:relative}
+  .motion-ready .rm-visual .shot img{transform:scale(calc(1 + var(--tp,0)*.06))}
+  .roadmap .timeline{max-width:none;position:relative;margin:0}
+  .roadmap .timeline li{padding:0 0 38px 120px;min-height:84px}
+  .roadmap .timeline li::before{width:auto;height:auto;left:28px;top:-6px;background:none;border-radius:0;font-size:56px;line-height:1;color:rgba(23,23,23,.28);transition:color var(--t-section) var(--ease);display:block}
+  .motion-ready .roadmap .timeline::after{content:'';position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--ink);transform-origin:top;transform:scaleY(var(--tp,0))}
+  .motion-ready .roadmap .timeline li.on::before{color:var(--ink)}
+  .motion-ready .roadmap .timeline li h3,.motion-ready .roadmap .timeline li p{transition:opacity var(--t-reveal) var(--ease)}
+  .motion-ready .roadmap .timeline li:not(.on) h3,.motion-ready .roadmap .timeline li:not(.on) p{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.rm-big{display:none!important}.roadmap .timeline::after{display:none}.roadmap .timeline li,.roadmap .timeline li *{opacity:1!important}}

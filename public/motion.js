@@ -147,3 +147,20 @@
     upd();
   });
 })();
+
+/* Item 10: process roadmap (desktop only) */
+(function () {
+  var ol = document.querySelector('[data-roadmap]');
+  if (!ol || !window.__ejectTicks) return;
+  var lis = [].slice.call(ol.querySelectorAll('li')), big = [].slice.call(document.querySelectorAll('.rm-big span')), box = ol.parentNode, cur = -1;
+  function tick() {
+    if (innerWidth < 900) return;
+    var r = ol.getBoundingClientRect(), p = (innerHeight * 0.55 - r.top) / r.height; p = Math.max(0, Math.min(1, p));
+    box.style.setProperty('--tp', p.toFixed(4));
+    var idx = Math.min(lis.length - 1, Math.floor(p * lis.length));
+    if (idx === cur) return; cur = idx;
+    lis.forEach(function (l, i) { l.classList.toggle('on', i <= idx); });
+    big.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+  }
+  window.__ejectTicks.push(tick); tick();
+})();
