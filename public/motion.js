@@ -70,3 +70,19 @@
     const h = hero.offsetHeight; hero.style.setProperty('--hp', Math.max(0, Math.min(1, scrollY / h)).toFixed(3));
   });
 })();
+
+/* ======== 2. before / after: drive the SVG state from the existing toggle buttons ======== */
+(() => {
+  const box = document.querySelector('[data-toggle]'), ba = document.querySelector('.ba'); if (!box || !ba) return;
+  const svg = ba.querySelector('.ba-art'), btns = [...box.querySelectorAll('button')];
+  const set = (after) => { svg.classList.toggle('is-after', after); ba.classList.toggle('is-after', after); };
+  let touched = false;
+  btns.forEach((b, i) => b.addEventListener('click', () => { touched = true; set(i === 1); }));
+  // play the drift-together once when the illustration is on screen (motion allowed only)
+  if (window.__ejectMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched) btns[1].click(); touched = false; }, 900); }
+    }), { threshold: 0.6 });
+    io.observe(svg);
+  }
+})();

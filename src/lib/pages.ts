@@ -87,6 +87,18 @@ const applyForm = (role: string) =>
   `<form class="form" data-form method="post" action="/api/application" enctype="multipart/form-data"><input type="hidden" name="role" value="${role}">${contactFields}${area('skills', 'Skills')}${area('experience', 'Experience', false)}
 <p>After WhatsApp opens, attach your resume in the chat before or after sending.</p>${consent}<button class="btn" type="submit">Send application</button>${status}</form>`;
 
+
+/** Before/after illustration: disconnected sheets, cards and chat bubbles that drift into one connected set of nodes. No names, no numbers. */
+const baArt = (): string => {
+  const card = '<rect x="-50" y="-32" width="100" height="64" rx="12"/><circle cx="-28" cy="-8" r="8" class="y"/><path d="M-12 -12h46M-12 0h30M-34 14h68"/>';
+  const sheet = '<rect x="-50" y="-32" width="100" height="64" rx="8"/><path d="M-50 -12h100M-50 8h100M-16 -32v64M18 -32v64"/><rect x="-50" y="-32" width="100" height="20" rx="8" class="y"/>';
+  const bubble = '<path d="M-50 -26a10 10 0 0 1 10-10h80a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-52l-18 16v-16h-10a10 10 0 0 1-10-10z"/><path d="M-32 -16h50M-32 -2h30"/>';
+  const items = [card, sheet, bubble, card, sheet, bubble];
+  const after = [[110, 70], [110, 210], [320, 36], [320, 244], [530, 70], [530, 210]];
+  const lines = after.map(([x, y], i) => `<path class="cn" pathLength="1" style="--i:${i}" d="M320 140L${x} ${y}"/>`).join('');
+  return `<g class="lines">${lines}</g>${items.map((it, i) => `<g class="it i${i + 1}"><g class="sh">${it}</g></g>`).join('')}<g transform="translate(320 140)"><g class="hub"><circle r="26"/><circle r="9" class="d"/></g></g>`;
+};
+
 /* ---------- page builders ---------- */
 
 const D = settings.lastmod;
@@ -196,7 +208,8 @@ const homePage = (): Page => {
     proofBlock() + domainsStrip() +
     sec('soft', `${heading('Not sure where to start?')}${finderBlock()}`) +
     sec('', `${heading('Imagine a better way to work.', 'A typical shift in how enquiries and follow-up are handled.')}<div class="toggle" data-toggle><button type="button" aria-pressed="true">Before</button><button type="button" aria-pressed="false">With Eject Solutions</button></div>
-<ul class="compare before">${beforeAfter.before.map((x) => `<li>${x}</li>`).join('')}</ul><ul class="compare after" hidden>${beforeAfter.after.map((x) => `<li>${x}</li>`).join('')}</ul>`) +
+<div class="ba"><svg class="ba-art" viewBox="0 0 640 280" aria-hidden="true" focusable="false">${baArt()}</svg><p class="ba-label" aria-live="polite"><span class="b-txt">Everything disconnected.</span><span class="a-txt">Everything connected: enquiries, follow-up, data and reporting in one flow.</span></p></div>
+<ul class="compare before">${beforeAfter.before.map((x) => `<li>${x}</li>`).join('')}</ul><ul class="compare after">${beforeAfter.after.map((x) => `<li>${x}</li>`).join('')}</ul>`, 'transformation') +
     sec('cream', `<div class="split"><div><div class="head"><h2>Real people. Real understanding. Real solutions.</h2></div><p>Every business has a story, a set of challenges and ambitions for the future. We believe the right solutions begin with understanding those ambitions.</p><p>We don't believe in technology for the sake of technology. We believe in making work simpler, decisions clearer and growth more achievable.</p><a class="btn ghost" href="/about">About Us</a></div><div>${photo('brand-story', 'Consultant listening to a business owner', { caption: 'We listen first' })}<p class="script">People first.<br>Technology with purpose.</p></div></div>`) +
     sec('', `${heading('From your first conversation to your next breakthrough.')}<div class="banner">${photo('how-we-work', 'Team arranging notes on a glass wall')}</div><ol class="timeline">${timeline.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`) +
     sec('soft', `${heading('A partner, not just another service provider.')}<div class="why">${why.map((w, i) => `<div><span>0${i + 1}</span>${w}</div>`).join('')}</div>`) +

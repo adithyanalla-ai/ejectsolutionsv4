@@ -28,7 +28,8 @@ if (search) {
   });
 }
 
-// before / after
+// before / after (the 'after' list is only hidden once JavaScript runs, so no-JS visitors see both)
+if ($('.compare.after')) $('.compare.after').hidden = true;
 $$('[data-toggle] button').forEach((b, i) => b.addEventListener('click', () => { $$('[data-toggle] button').forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); $('.compare.before').hidden = i !== 0; $('.compare.after').hidden = i !== 1; }));
 
 // WhatsApp click-to-chat: opens a pre-filled message that the visitor sends
