@@ -120,9 +120,9 @@ const head = (p: Page): string => {
 ${settings.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(settings.GOOGLE_SITE_VERIFICATION)}">\n` : ''}<meta name="theme-color" content="#FFC914">
 <meta property="og:site_name" content="${esc(settings.name)}"><meta property="og:locale" content="en_IN"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="${url}"><meta property="og:type" content="${p.ogType ?? 'website'}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="${img}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="${GFONTS}"><link rel="stylesheet" href="${GFONTS}"><link rel="preload" as="style" href="/styles.css"><link rel="stylesheet" href="/styles.css">${p.preload ? `<link rel="preload" as="image" href="${p.preload}" fetchpriority="high">` : ''}<link rel="icon" href="/brand/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="${GFONTS}"><link rel="stylesheet" href="${GFONTS}"><link rel="preload" as="style" href="/styles.css"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/motion.css"><script src="/boot.js"></script>${p.preload ? `<link rel="preload" as="image" href="${p.preload}" fetchpriority="high">` : ''}<link rel="icon" href="/brand/logo.webp">
 ${jsonLd(org)}${showLb ? jsonLd(lb) : ''}${(p.ld ?? []).map(jsonLd).join('')}${p.crumbs && p.crumbs.length > 1 ? jsonLd(breadcrumbLd(p.crumbs)) : ''}
-<script src="/app.js" defer></script></head>`;
+<script src="/app.js" defer></script><script src="/motion.js" defer></script></head>`;
 };
 
 const nav = (): string => `<nav id="nav" aria-label="Main"><a href="/">Home</a>
@@ -142,7 +142,7 @@ const footer = (): string => `<footer><div class="wrap foot"><div class="fbrand"
 <nav aria-label="Industries we serve"><h2>Industries we serve</h2>${industries.map((i) => `<a href="/industries/${i.slug}">${esc(i.name)}</a>`).join('')}<a href="/hyderabad-and-india">Hyderabad and across India</a></nav>
 <nav aria-label="Explore"><h2>Explore</h2><a href="/about">About Us</a><a href="/work">Our Work</a><a href="/blog">Resources</a><a href="/solutions">Solution Finder</a><a href="/assessment">Readiness Assessment</a><a href="/start">Project Brief</a><a href="/careers">Careers</a><a href="/internships">Internship Applications</a><a href="/research">Research Enquiries</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms and Conditions</a><button class="link" data-cookie type="button">Cookie preferences</button></nav></div>
 <div class="wrap closing"><p>Technology made meaningful. Growth made possible.</p><p class="small">© 2026 ${esc(settings.name)} · <a href="#top">Back to top ↑</a></p></div></footer>
-<a class="wa-sticky" href="${waLink('Hello Eject Solutions, I would like to discuss my business.')}" rel="noopener">${icon('chat')}<span>WhatsApp us</span></a>
+<a class="wa-sticky" href="${waLink('Hello Eject Solutions, I would like to discuss my business.')}" rel="noopener">${icon('chat')}<span>WhatsApp us</span><span class="more-label" aria-hidden="true">· chat now</span></a>
 <div class="cookie" hidden><p>Allow analytics cookies? The site works without them.</p><button class="btn" data-consent="yes" type="button">Allow</button><button class="btn ghost" data-consent="no" type="button">Decline</button></div>`;
 
 export const render = (p: Page): string =>

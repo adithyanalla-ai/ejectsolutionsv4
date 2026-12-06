@@ -3,7 +3,6 @@
 *,::before,::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-@view-transition{navigation:auto}
 body{font:600 16px/1.7 var(--font);background:var(--ivory);color:var(--ink);overflow-x:hidden;-webkit-text-size-adjust:100%}
 h1,h2,h3,h4{font-family:var(--font);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
 h1{font-size:clamp(30px,4.4vw,56px)}h2{font-size:clamp(23px,2.6vw,34px)}h3{font-size:19px}
@@ -148,7 +147,6 @@ footer{background:#fff;border-top:1px solid var(--line);padding:52px 0 24px;font
 .cookie{position:fixed;bottom:12px;left:12px;right:12px;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;z-index:30;box-shadow:0 12px 40px #0003}.cookie .btn{margin-right:8px}
 
 /* motion */
-.js .reveal{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s}.js .reveal.in{opacity:1;translate:none}
 
 /* responsive */
 @media(max-width:1120px){
@@ -173,4 +171,4 @@ footer{background:#fff;border-top:1px solid var(--line);padding:52px 0 24px;font
   .toggle{display:flex;width:100%}.toggle button{flex:1}.card{padding:20px}.lead{font-size:16px}.why div{min-height:0}
   .closing p:first-child{font-size:19px}
 }
-@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;translate:none}@view-transition{navigation:none}.tile:hover,.post:hover,.feat:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tile:hover,.post:hover,.feat:hover,.btn:hover{transform:none}}

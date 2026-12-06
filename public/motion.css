@@ -1,0 +1,80 @@
+/* Eject Solutions motion layer.
+   Rules: content is visible by default. Anything that starts hidden is gated behind `.motion` (set by boot.js only when
+   reduced motion is NOT requested) and, for scroll reveals, `.motion-ready` (set by motion.js once it is running).
+   Animate transform and opacity only (SVG stroke-dashoffset and clip-path are the documented exceptions). */
+:root{--ease:cubic-bezier(.22,1,.36,1);--t-micro:.2s;--t-reveal:.6s;--t-section:.8s;--t-image:1.1s;--stagger:70ms;--dist:24px}
+@media(max-width:899px){:root{--dist:12px}}
+
+/* ---------- reveal system ---------- */
+.motion-ready .reveal{opacity:0;transition:opacity var(--t-section) var(--ease)}
+.motion-ready .reveal.in{opacity:1}
+.motion-ready [data-rv]{opacity:0;transition:opacity var(--t-reveal) var(--ease) calc(var(--i,0)*var(--stagger)),transform var(--t-reveal) var(--ease) calc(var(--i,0)*var(--stagger)),clip-path var(--t-image) var(--ease) calc(var(--i,0)*var(--stagger))}
+.motion-ready [data-rv=up]{transform:translate3d(0,var(--dist),0)}
+.motion-ready [data-rv=left]{transform:translate3d(calc(var(--dist)*-1.2),0,0)}
+.motion-ready [data-rv=right]{transform:translate3d(calc(var(--dist)*1.2),0,0)}
+.motion-ready [data-rv=scale]{transform:scale(.94)}
+.motion-ready [data-rv=pop]{transform:scale(.8)}
+.motion-ready [data-rv=mask]{clip-path:inset(0 0 100% 0 round 20px);transform:translate3d(0,8px,0)}
+.motion-ready [data-rv=wipe]{clip-path:inset(0 100% 0 0 round 20px)}
+.motion-ready [data-rv].in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px)}
+.motion-ready [data-rv=up].in,.motion-ready [data-rv=left].in{clip-path:none}
+
+/* ---------- header ---------- */
+header{transition:background-color .3s var(--ease),box-shadow .3s var(--ease),backdrop-filter .3s}
+header .brand img{transition:transform .35s var(--ease);transform-origin:left center}
+header.scrolled{background:rgba(250,249,246,.82);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 6px 24px #0000000d}
+header.scrolled .brand img{transform:scale(.84)}
+.panel a{opacity:1}
+@keyframes rise{from{opacity:0;transform:translate3d(0,8px,0)}}
+.motion #nav details[open] .panel a{animation:rise .4s var(--ease) both;animation-delay:calc(var(--n,0)*35ms)}
+.panel a:nth-child(1){--n:1}.panel a:nth-child(2){--n:2}.panel a:nth-child(3){--n:3}.panel a:nth-child(4){--n:4}.panel a:nth-child(5){--n:5}.panel a:nth-child(6){--n:6}.panel a:nth-child(7){--n:7}.panel a:nth-child(8){--n:8}.panel a:nth-child(9){--n:9}.panel a:nth-child(10){--n:10}.panel a:nth-child(11){--n:11}
+
+/* ---------- links, buttons, cards ---------- */
+.prose a,.more,.crumbs a,.foot a,.faq p a,.fine a{background:linear-gradient(var(--y),var(--y)) 0 92%/0 .42em no-repeat;transition:background-size .4s var(--ease);text-decoration-line:underline;text-underline-offset:4px}
+.prose a:hover,.more:hover,.crumbs a:hover,.foot a:hover,.faq p a:hover,.fine a:hover,.prose a:focus-visible,.more:focus-visible,.foot a:focus-visible{background-size:100% .42em}
+.btn{transition:transform var(--t-micro) var(--ease),box-shadow .25s var(--ease),background-color .25s}
+.btn:not(.ghost):not(.cookie .btn)::after,.btn.arrow::after{content:"";width:16px;height:16px;margin-left:8px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s var(--ease)}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(4px)}
+.cookie .btn::after,.toggle button::after,.form .btn[type=button]::after{display:none}
+.card{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.tile:hover,.post:hover,.feat:hover,.card.feat:hover{border-color:var(--y)}
+.tile:focus-within,.post:focus-within{border-color:var(--y)}
+
+/* ---------- accordions: ease open where the browser supports it ---------- */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .45s var(--ease),opacity .35s var(--ease),content-visibility .45s allow-discrete}
+  details[open]::details-content{block-size:auto;opacity:1}
+}
+.faq summary::after,.bubbles summary::after{transition:transform .3s var(--ease)}
+
+/* ---------- forms ---------- */
+input,select,textarea{transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px #ffc91466}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.field-err,.field-ok{display:none}
+.has-err input,.has-err select,.has-err textarea{border-color:#b42318;box-shadow:0 0 0 3px #b4231820}
+.has-err .field-err{display:block;color:#b42318;font-size:13px;font-weight:700;animation:rise .3s var(--ease)}
+.check input{accent-color:#171717}
+
+/* ---------- whatsapp sticky (mobile): pill that widens on hover/focus ---------- */
+@media(max-width:760px){
+  .wa-sticky{left:auto;right:12px;padding:0 20px;transition:padding .35s var(--ease),box-shadow .3s}
+  .wa-sticky .more-label{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .4s var(--ease),opacity .3s}
+  .wa-sticky:hover,.wa-sticky:focus-visible{padding:0 24px}
+  .wa-sticky:hover .more-label,.wa-sticky:focus-visible .more-label{max-width:110px;opacity:1}
+}
+
+/* ---------- page transition: short ivory-to-yellow (cross-document View Transitions, progressive) ---------- */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition{background:var(--y)}
+  ::view-transition-old(root){animation:vt-out .22s ease-in both}
+  ::view-transition-new(root){animation:vt-in .32s var(--ease) .08s both}
+  @keyframes vt-out{to{opacity:0}}
+  @keyframes vt-in{from{opacity:0}}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .motion-ready .reveal,.motion-ready [data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}
+}
