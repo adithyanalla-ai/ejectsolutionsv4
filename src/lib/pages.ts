@@ -1,3 +1,4 @@
+import { serviceArt } from './art.ts';
 import { articles, articleBySlug } from '../content/articles.ts';
 import type { Article } from '../content/articles.ts';
 import { industries, hyderabadPage } from '../content/landing.ts';
@@ -37,6 +38,9 @@ const faqLd = (faqs: [string, string][]) => ({
 
 const serviceCard = (s: Service): string =>
   `<article class="card tile ${s.tint}">${photo(s.image, s.alt)}<h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} →</a></article>`;
+const showcase = (list: Service[]): string =>
+  `<div class="showcase"><div class="sc-stage" aria-hidden="true">${list.map((s, i) => `<div class="sc-panel${i ? '' : ' on'}" data-i="${i}">${photo(s.image, s.alt)}<span class="sc-big">0${i + 1}</span></div>`).join('')}</div>` +
+  `<ol class="sc-list">${list.map((s, i) => `<li class="sc-item${i ? '' : ' on'}" data-i="${i}"><div class="sc-photo">${photo(s.image, s.alt)}</div><div><span class="sc-num">0${i + 1}</span><h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} →</a></div><div class="sc-art">${serviceArt(s.slug)}</div></li>`).join('')}</ol></div>`;
 const serviceGrid = (list: Service[]): string => `<div class="cards">${list.map(serviceCard).join('')}</div>`;
 
 const readMins = (a: Article) => Math.max(1, Math.round(words(plain(md(a.body))) / 200));
@@ -204,7 +208,7 @@ const homePage = (): Page => {
 <p class="row hero-cta"><a class="btn" href="/start">Let's Solve Your Challenge</a><a class="btn ghost" href="/solutions">Explore Our Solutions</a></p></div>
 <div class="hero-stage"><svg class="blobs" viewBox="0 0 560 480" aria-hidden="true" focusable="false"><path class="b1" d="M96 104c58-70 190-82 262-36 76 49 142 36 166 120 22 82-34 126-62 188-34 76-132 104-218 82C146 436 52 388 38 296c-10-66-30-120 58-192z"/><path class="b2" d="M312 20c62-6 118 28 130 80 10 44-26 70-70 70s-96 8-124-30c-30-42-8-114 64-120z"/><circle class="b3" cx="70" cy="410" r="38"/></svg><div class="hero-photo">${photo('hero', 'Three colleagues collaborating around a laptop', { hero: true })}</div><ul class="tags"><li>${icon('pin')}Based in Hyderabad</li><li>${icon('link')}Working across India</li><li>${icon('users')}Technology, marketing and people</li><li>${icon('check')}Plain-language reporting</li></ul></div></div></section>` +
     `<div class="path-zone" data-path><svg class="path-rail" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="track" x1="12" y1="0" x2="12" y2="100" vector-effect="non-scaling-stroke"/><line class="fill" x1="12" y1="0" x2="12" y2="100" vector-effect="non-scaling-stroke"/></svg>` + sec('soft', `${heading('Sounds familiar?', 'Behind every business challenge is a person trying to make things work better.')}<div class="bubbles">${challenges.map((c) => `<details name="challenge"><summary>“${esc(c.q)}”</summary><p>${esc(c.a)}</p><p>${c.services.map((s) => `<a class="chip" href="/services/${s}">${esc(serviceBySlug(s).name)}</a>`).join('')}</p><a class="btn" href="/contact?service=${c.service}">Talk this through</a></details>`).join('')}</div>`, 'challenges') +
-    sec('', `${heading('Everything your business needs to move forward.')}${serviceGrid(services)}`, 'services') +
+    sec('', `${heading('Everything your business needs to move forward.')}${showcase(services)}`, 'services') +
     proofBlock() + domainsStrip() +
     sec('soft', `${heading('Not sure where to start?')}${finderBlock()}`) +
     sec('', `${heading('Imagine a better way to work.', 'A typical shift in how enquiries and follow-up are handled.')}<div class="toggle" data-toggle><button type="button" aria-pressed="true">Before</button><button type="button" aria-pressed="false">With Eject Solutions</button></div>

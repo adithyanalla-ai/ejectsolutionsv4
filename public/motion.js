@@ -113,3 +113,19 @@
   window.addEventListener('load', function () { measure(); tick(); });
   window.__ejectTicks.push(tick); tick();
 })();
+
+/* Items 4 and 5: services showcase active state */
+(function () {
+  var sc = document.querySelector('.showcase');
+  if (!sc || !window.__ejectTicks) return;
+  var items = [].slice.call(sc.querySelectorAll('.sc-item')), panels = [].slice.call(sc.querySelectorAll('.sc-panel')), cur = -1;
+  function tick() {
+    if (innerWidth < 900) return;
+    var mid = innerHeight * 0.5, best = 0, bd = 1e9;
+    items.forEach(function (el, i) { var r = el.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best === cur) return; cur = best;
+    items.forEach(function (el, i) { el.classList.toggle('on', i === best); });
+    panels.forEach(function (el, i) { el.classList.toggle('on', i === best); });
+  }
+  window.__ejectTicks.push(tick); tick();
+})();
