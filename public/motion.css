@@ -233,3 +233,12 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .motion-ready .proof .bignum::after{transform:scaleX(0);transition:transform var(--t-image) var(--ease) .5s}
 .motion-ready .proof .bigstat.in .bignum::after,.motion-ready .proof .bignum.in::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.motion-ready .proof .bignum::after{transform:scaleX(1);transition:none}}
+
+/* ===== Item 7: challenges ===== */
+.bubbles{--stagger:90ms}
+.bubbles details{transition:background-color var(--t-micro) var(--ease),border-color var(--t-micro) var(--ease),box-shadow var(--t-micro) var(--ease)}
+.bubbles details:hover,.bubbles details[open]{border-color:var(--ink)}
+.bubbles .hl{background:linear-gradient(var(--y),var(--y)) 0 88%/0 .5em no-repeat;transition:background-size var(--t-reveal) var(--ease)}
+.bubbles details:hover .hl,.bubbles details[open] .hl,.bubbles summary:focus-visible .hl{background-size:100% .5em}
+.bubbles details[open]{box-shadow:0 12px 28px #00000012}
+.bubbles summary{cursor:pointer}
