@@ -242,3 +242,13 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .bubbles details:hover .hl,.bubbles details[open] .hl,.bubbles summary:focus-visible .hl{background-size:100% .5em}
 .bubbles details[open]{box-shadow:0 12px 28px #00000012}
 .bubbles summary{cursor:pointer}
+
+/* ===== Item 8: industry tiles ===== */
+.ind-tile .shot{overflow:hidden;border-radius:16px}
+.ind-tile .shot img{transition:transform var(--t-image) var(--ease)}
+.ind-tile:hover .shot img,.ind-tile:focus-within .shot img{transform:scale(1.04)}
+.ind-tile .more{display:inline-flex;gap:8px;align-items:center;transition:transform var(--t-micro) var(--ease)}
+.ind-tile .arr{display:inline-block;transition:transform var(--t-micro) var(--ease)}
+.ind-tile:hover .more,.ind-tile:focus-within .more{transform:translateX(4px)}
+.ind-tile:hover .arr,.ind-tile:focus-within .arr{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){.ind-tile .shot img,.ind-tile .more,.ind-tile .arr{transition:none}.ind-tile:hover .shot img,.ind-tile:focus-within .shot img{transform:none}}

@@ -238,7 +238,7 @@ const servicesIndex = (): Page =>
     domainsStrip() + ctaBand('Not sure which service you need?', 'Use the solution finder or message us, and we will point you to the right starting place.', 'Hello Eject Solutions, I am not sure which service I need.', 'Open the solution finder', '/solutions'));
 
 const industriesIndex = (): Page => {
-  const cards = industries.map((l) => `<article class="card tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><a class="more" href="/industries/${l.slug}">Marketing for ${esc(l.name.toLowerCase())} →</a></article>`).join('');
+  const cards = industries.map((l) => `<article class="card tile ind-tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><a class="more" href="/industries/${l.slug}"><span>Marketing for ${esc(l.name.toLowerCase())}</span> <span class="arr" aria-hidden="true">→</span></a></article>`).join('');
   const hy = `<article class="card tile cream">${photo('hero', hyderabadPage.alt)}<h2>Hyderabad and across India</h2><p>Where we are based, how we work with local businesses and how we serve teams elsewhere in India.</p><a class="more" href="/${hyderabadPage.slug}">Where we work →</a></article>`;
   return simple('/industries', 'Industries We Serve | Eject Solutions', 'Digital marketing and software for education, healthcare, real estate, retail, professional services and startups in Hyderabad and across India.', 'Industries',
     sec('', `<div class="head"><h1>Industries we serve</h1><p class="lead">Each sector has its own customers, rules and seasons. Pick yours to see how we would approach it.</p></div><div class="cards">${cards}${hy}</div>`) + domainsStrip());
