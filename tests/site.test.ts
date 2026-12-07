@@ -217,3 +217,9 @@ test('contact details are stacked list items, never links run together', () => {
   }
   assert.ok(html.get('/contact')!.includes(`href="mailto:${settings.email}"`));
 });
+
+test('home hero: one-line proof wording, all four chips stay in the HTML', () => {
+  const h = html.get('/')!;
+  assert.ok(h.includes('<p class="hero-proof">350+ admissions delivered for PP Savani University</p>'));
+  for (const t of ['Based in Hyderabad', 'Working across India', 'Technology, marketing and people', 'Plain-language reporting']) assert.ok(h.includes(t), t);
+});
