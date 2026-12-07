@@ -37,15 +37,15 @@ const faqLd = (faqs: [string, string][]) => ({
 });
 
 const serviceCard = (s: Service): string =>
-  `<article class="card tile ${s.tint}">${photo(s.image, s.alt)}<h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="more-row"><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} <span class="arr" aria-hidden="true">→</span></a></p></article>`;
+  `<article class="card tile ${s.tint}">${photo(s.image, s.alt)}<h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="more-row"><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)}&nbsp;<span class="arr" aria-hidden="true">→</span></a></p></article>`;
 const showcase = (list: Service[]): string =>
-  `<div class="showcase"><div class="sc-stage" aria-hidden="true">${list.map((s, i) => `<div class="sc-panel${i ? '' : ' on'}" data-i="${i}">${photo(s.image, s.alt)}<span class="sc-big">0${i + 1}</span></div>`).join('')}</div>` +
-  `<ol class="sc-list">${list.map((s, i) => `<li class="sc-item${i ? '' : ' on'}" data-i="${i}"><div class="sc-photo">${photo(s.image, s.alt)}</div><div><span class="sc-num">0${i + 1}</span><h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="more-row"><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)} <span class="arr" aria-hidden="true">→</span></a></p></div><div class="sc-art">${serviceArt(s.slug)}</div></li>`).join('')}</ol></div>`;
+  `<div class="showcase"><div class="sc-stage" aria-hidden="true">${list.map((s, i) => `<div class="sc-panel${i ? '' : ' on'}" data-i="${i}">${photo(s.image, s.alt)}</div>`).join('')}<div class="sc-count"><span class="sc-col">${list.map((_, i) => `<b>0${i + 1}</b>`).join('')}</span></div></div>` +
+  `<ol class="sc-list">${list.map((s, i) => `<li class="sc-item${i ? '' : ' on'}" data-i="${i}"><div class="sc-photo">${photo(s.image, s.alt)}</div><div><span class="sc-num">0${i + 1}</span><h3>${esc(s.promise)}</h3><p class="name">${esc(s.name)}</p><p>${esc(s.summary)}</p><ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="more-row"><a class="more" href="/services/${s.slug}">Explore ${esc(s.name)}&nbsp;<span class="arr" aria-hidden="true">→</span></a></p></div><div class="sc-art">${serviceArt(s.slug)}</div></li>`).join('')}</ol></div>`;
 const serviceGrid = (list: Service[]): string => `<div class="cards">${list.map(serviceCard).join('')}</div>`;
 
 const readMins = (a: Article) => Math.max(1, Math.round(words(plain(md(a.body))) / 200));
 const articleCard = (a: Article): string =>
-  `<article class="card post" data-search="${esc((a.title + ' ' + a.description + ' ' + a.category).toLowerCase())}">${photo(a.image, a.alt)}<p class="meta"><span class="chip">${esc(a.category)}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readMins(a)} min read</p><h3><a href="/blog/${a.slug}">${esc(a.title)}</a></h3><p>${esc(a.description)}</p><p class="more-row"><a class="more" href="/blog/${a.slug}">Read the article<span class="sr">: ${esc(a.title)}</span> <span class="arr" aria-hidden="true">→</span></a></p></article>`;
+  `<article class="card post" data-search="${esc((a.title + ' ' + a.description + ' ' + a.category).toLowerCase())}">${photo(a.image, a.alt)}<p class="meta"><span class="chip">${esc(a.category)}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readMins(a)} min read</p><h3><a href="/blog/${a.slug}">${esc(a.title)}</a></h3><p>${esc(a.description)}</p><p class="more-row"><a class="more" href="/blog/${a.slug}">Read the article<span class="sr">: ${esc(a.title)}</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a></p></article>`;
 
 const relatedBlocks = (svc: string[], arts: string[]): string =>
   sec('', `${heading('Related services')}${serviceGrid(svc.map(serviceBySlug))}`, 'related') +
@@ -72,12 +72,12 @@ const steps = (list: [string, string][]): string => `<ol class="steps">${list.ma
 /* ---------- forms ---------- */
 
 const servicesFieldset = (): string =>
-  `<fieldset><legend>Services required</legend>${services.map((s) => `<label class="check"><input type="checkbox" name="services" value="${esc(s.name)}"> ${esc(s.name)}</label>`).join('')}</fieldset>`;
+  `<fieldset><legend>Services required</legend>${services.map((s) => `<label class="check"><input type="checkbox" name="services" value="${esc(s.name)}"> <span>${esc(s.name)}</span></label>`).join('')}</fieldset>`;
 const sel = (name: string, label: string, opts: string[]) => `<label>${label}<select name="${name}">${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>`;
 const field = (name: string, label: string, type = 'text', req = true, auto = '') =>
   `<label>${label}<input name="${name}" type="${type}"${req ? ' required' : ''} maxlength="200"${auto ? ` autocomplete="${auto}"` : ''}></label>`;
 const area = (name: string, label: string, req = true) => `<label>${label}<textarea name="${name}" rows="4" maxlength="3000"${req ? ' required' : ''}></textarea></label>`;
-const consent = `<label class="check"><input type="checkbox" name="privacy" value="yes" required> I have read the <a href="/privacy">privacy notice</a> and agree to be contacted.</label>
+const consent = `<label class="check"><input type="checkbox" name="privacy" value="yes" required> <span>I have read the <a href="/privacy">privacy notice</a> and agree to be contacted.</span></label>
 <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>`;
 const status = `<p class="status" role="status" aria-live="polite"></p>`;
 const contactFields = `${field('name', 'Full name', 'text', true, 'name')}${field('email', 'Email', 'email', true, 'email')}${field('phone', 'Phone number', 'tel', true, 'tel')}`;
@@ -238,8 +238,8 @@ const servicesIndex = (): Page =>
     domainsStrip() + ctaBand('Not sure which service you need?', 'Use the solution finder or message us, and we will point you to the right starting place.', 'Hello Eject Solutions, I am not sure which service I need.', 'Open the solution finder', '/solutions'));
 
 const industriesIndex = (): Page => {
-  const cards = industries.map((l) => `<article class="card tile ind-tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><p class="more-row"><a class="more" href="/industries/${l.slug}"><span>Marketing for ${esc(l.name.toLowerCase())}</span> <span class="arr" aria-hidden="true">→</span></a></p></article>`).join('');
-  const hy = `<article class="card tile cream">${photo('hero', hyderabadPage.alt)}<h2>Hyderabad and across India</h2><p>Where we are based, how we work with local businesses and how we serve teams elsewhere in India.</p><p class="more-row"><a class="more" href="/${hyderabadPage.slug}">Where we work <span class="arr" aria-hidden="true">→</span></a></p></article>`;
+  const cards = industries.map((l) => `<article class="card tile ind-tile ${l.tint}">${photo(l.image, l.alt)}<h2>${esc(l.name)}</h2><p>${esc(l.card)}</p><p class="more-row"><a class="more" href="/industries/${l.slug}"><span>Marketing for ${esc(l.name.toLowerCase())}</span>&nbsp;<span class="arr" aria-hidden="true">→</span></a></p></article>`).join('');
+  const hy = `<article class="card tile cream">${photo('hero', hyderabadPage.alt)}<h2>Hyderabad and across India</h2><p>Where we are based, how we work with local businesses and how we serve teams elsewhere in India.</p><p class="more-row"><a class="more" href="/${hyderabadPage.slug}">Where we work&nbsp;<span class="arr" aria-hidden="true">→</span></a></p></article>`;
   return simple('/industries', 'Industries We Serve | Eject Solutions', 'Digital marketing and software for education, healthcare, real estate, retail, professional services and startups in Hyderabad and across India.', 'Industries',
     sec('', `<div class="head"><h1>Industries we serve</h1><p class="lead">Each sector has its own customers, rules and seasons. Pick yours to see how we would approach it.</p></div><div class="cards">${cards}${hy}</div>`) + domainsStrip());
 };

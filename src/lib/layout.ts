@@ -125,7 +125,7 @@ ${jsonLd(org)}${showLb ? jsonLd(lb) : ''}${(p.ld ?? []).map(jsonLd).join('')}${p
 <script src="/app.js" defer></script><script src="/motion.js" defer></script></head>`;
 };
 
-const nav = (): string => `<nav id="nav" aria-label="Main"><a href="/">Home</a>
+const nav = (): string => `<nav id="nav" aria-label="Main"><button class="nav-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">✕</span></button><a href="/">Home</a>
 <details class="mega"><summary>Services</summary><div class="panel">${services
   .map((s) => `<a href="/services/${s.slug}"><b>${esc(s.name)}</b><small>${esc(s.promise)}</small></a>`)
   .join('')}<a href="/services"><b>All services →</b></a><a href="/solutions"><b>Solution finder →</b></a></div></details>

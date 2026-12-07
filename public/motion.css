@@ -2,7 +2,7 @@
    Rules: content is visible by default. Anything that starts hidden is gated behind `.motion` (set by boot.js only when
    reduced motion is NOT requested) and, for scroll reveals, `.motion-ready` (set by motion.js once it is running).
    Animate transform and opacity only (SVG stroke-dashoffset and clip-path are the documented exceptions). */
-:root{--ease:cubic-bezier(.22,1,.36,1);--t-micro:.2s;--t-reveal:.6s;--t-section:.8s;--t-image:1.1s;--stagger:70ms;--dist:24px}
+:root{--ease:cubic-bezier(.22,1,.36,1);--t-micro:.2s;--t-reveal:.6s;--t-section:.8s;--t-image:1.1s;--stagger:70ms;--dist:24px;--hh:73px}
 @media(max-width:899px){:root{--dist:12px}}
 
 /* ---------- reveal system ---------- */
@@ -66,12 +66,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .has-err .field-err{display:block;color:#b42318;font-size:13px;font-weight:700;animation:rise .3s var(--ease)}
 .check input{accent-color:#171717}
 
-/* ---------- whatsapp sticky (mobile): pill that widens on hover/focus ---------- */
+/* ---------- whatsapp sticky (mobile): compact pill; hidden while the menu is open, a field is focused, or a primary button sits under it ---------- */
 @media(max-width:760px){
-  .wa-sticky{left:auto;right:12px;padding:0 20px;transition:padding .35s var(--ease),box-shadow .3s}
-  .wa-sticky .more-label{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .4s var(--ease),opacity .3s}
-  .wa-sticky:hover,.wa-sticky:focus-visible{padding:0 24px}
-  .wa-sticky:hover .more-label,.wa-sticky:focus-visible .more-label{max-width:110px;opacity:1}
+  .wa-sticky .more-label{display:none}
+  html.menu-open .wa-sticky,html.typing .wa-sticky,html.wa-hide .wa-sticky{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px)}
 }
 
 /* ---------- page transition: short ivory-to-yellow (cross-document View Transitions, progressive) ---------- */
@@ -110,12 +108,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .motion .hero-home .hero-lead{animation:fade-last .55s var(--ease) .42s backwards}
 .motion .hero-home .hero-cta .btn{animation:fade-last .5s var(--ease) .62s backwards}
 .motion .hero-home .hero-cta .btn:nth-child(2){animation-delay:.69s}
-.motion .hero-home .hero-photo .shot img{animation:photo-in 1s var(--ease) .05s backwards}
-.motion .hero-home .blobs path,.motion .hero-home .blobs circle{transform-box:fill-box;transform-origin:center;animation:blob-settle 1s var(--ease) backwards}
-.motion .hero-home .blobs .b2{animation-delay:.1s}.motion .hero-home .blobs .b3{animation-delay:.2s}
-.motion .hero-home .tags li{animation:chip-pop .45s var(--ease) backwards}
-.motion .hero-home .tags li:nth-child(1){animation-delay:.7s}.motion .hero-home .tags li:nth-child(2){animation-delay:.77s}
-.motion .hero-home .tags li:nth-child(3){animation-delay:.84s}.motion .hero-home .tags li:nth-child(4){animation-delay:.91s}
+.motion .hero-home .hero-photo .shot img{animation:photo-in 1s var(--ease) .05s backwards,photo-push 16s ease-in-out 1.1s infinite alternate;animation-play-state:var(--ps);will-change:transform}
+.motion .hero-home .blobs path,.motion .hero-home .blobs circle{transform-box:fill-box;transform-origin:center;animation:blob-settle 1s var(--ease) backwards,blob-drift 12s ease-in-out 1.1s infinite alternate;animation-play-state:var(--ps);will-change:transform}
+.motion .hero-home .blobs .b2{animation-delay:.1s,1.1s;animation-duration:1s,13s}.motion .hero-home .blobs .b3{animation-delay:.2s,1.1s;animation-duration:1s,11s}
+.motion .hero-home{--ps:running}.motion .hero-home.paused{--ps:paused}
+.motion .hero-home .tags li{animation:chip-pop .45s var(--ease) backwards,chip-float 6s ease-in-out infinite alternate;animation-play-state:var(--ps);will-change:transform}
+.motion .hero-home .tags li:nth-child(1){animation-duration:.45s,5.2s;animation-delay:.7s,1.15s}.motion .hero-home .tags li:nth-child(2){animation-duration:.45s,6.1s;animation-delay:.77s,1.22s}
+.motion .hero-home .tags li:nth-child(3){animation-duration:.45s,6.8s;animation-delay:.84s,1.29s}.motion .hero-home .tags li:nth-child(4){animation-duration:.45s,5.6s;animation-delay:.91s,1.36s}
+@keyframes chip-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-6px,0)}}
+@keyframes blob-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(4px,-5px,0)}}
+@keyframes photo-push{from{transform:scale(1)}to{transform:scale(1.03)}}
 @keyframes chip-pop{from{opacity:0;transform:translate3d(0,8px,0) scale(.85)}to{opacity:1;transform:none}}
 /* light parallax (desktop only), driven by --hp from motion.js */
 @media(min-width:900px){
@@ -156,19 +158,25 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 @media(prefers-reduced-motion:reduce){.ba-art .it,.ba-art .lines path,.ba-art .hub,.ba-art .it .sh{transition:none!important}}
 @media(max-width:640px){.ba-label{min-height:4.2em}}
 
-/* ===== Item 3: Eject Path (contained in .path-zone; 1100px and up; static and fully drawn under reduced motion) ===== */
+/* ===== Item 3: Eject Path (contained in .path-zone; every width; static and fully drawn under reduced motion) =====
+   Below 1100px the rail is a thin line inside the 16px page margin, so it never overlaps content. */
 .path-rail,.path-dot{display:none}
+.js .path-rail{display:block;position:absolute;top:0;bottom:0;left:0;width:16px;overflow:clip;pointer-events:none;z-index:1}
+.js .path-zone{position:relative}
+.path-rail .track,.path-rail .fill{position:absolute;left:6px;top:10px;bottom:10px;width:3px;border-radius:3px;display:block}
+.path-rail .track{background:rgba(23,23,23,.12)}
+.path-rail .fill{background:var(--y);transform-origin:50% 0;transform:scaleY(var(--pp,0));will-change:transform}
+.path-rail .cap,.path-rail .path-dot{position:absolute;left:3px;width:10px;height:10px;border-radius:50%;box-sizing:border-box}
+.path-rail .cap{background:var(--y);border:2px solid var(--ink)}.path-rail .cap.s{top:5px}.path-rail .cap.e{bottom:5px}
+.path-rail .path-dot{display:block;background:var(--ivory);border:2px solid rgba(23,23,23,.28);transition:transform var(--t-micro) var(--ease),background-color var(--t-micro) var(--ease),border-color var(--t-micro) var(--ease)}
+.path-rail .path-dot.on{background:var(--y);border-color:var(--ink);transform:scale(1.15)}
 @media(min-width:1100px){
-  .js .path-zone{position:relative}
   .js .path-zone .wrap{width:auto;margin-left:64px;margin-right:16px}
-  .js .path-rail{display:block;position:absolute;top:0;bottom:0;left:24px;width:20px;overflow:clip;pointer-events:none;z-index:1}
-  .path-rail .track,.path-rail .fill{position:absolute;left:8px;top:14px;bottom:14px;width:4px;border-radius:4px;display:block}
-  .path-rail .track{background:rgba(23,23,23,.12)}
-  .path-rail .fill{background:var(--y);transform-origin:50% 0;transform:scaleY(var(--pp,0));will-change:transform}
-  .path-rail .cap,.path-rail .path-dot{position:absolute;left:3px;width:14px;height:14px;border-radius:50%;box-sizing:border-box}
-  .path-rail .cap{background:var(--y);border:3px solid var(--ink)}.path-rail .cap.s{top:8px}.path-rail .cap.e{bottom:8px}
-  .path-rail .path-dot{display:block;background:var(--ivory);border:3px solid rgba(23,23,23,.28);transition:transform var(--t-micro) var(--ease),background-color var(--t-micro) var(--ease),border-color var(--t-micro) var(--ease)}
-  .path-rail .path-dot.on{background:var(--y);border-color:var(--ink);transform:scale(1.15)}
+  .js .path-rail{left:24px;width:20px}
+  .path-rail .track,.path-rail .fill{left:8px;top:14px;bottom:14px;width:4px;border-radius:4px}
+  .path-rail .cap,.path-rail .path-dot{left:3px;width:14px;height:14px}
+  .path-rail .cap{border-width:3px}.path-rail .cap.s{top:8px}.path-rail .cap.e{bottom:8px}
+  .path-rail .path-dot{border-width:3px}
 }
 @media(min-width:1380px){
   .js .path-zone .wrap{width:min(1240px,100% - 32px);margin-inline:auto}
@@ -202,7 +210,8 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 @keyframes a-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes a-journey{0%{transform:translate(0,0);opacity:1}35%{transform:translate(92px,-60px);opacity:1}70%{transform:translate(192px,-20px);opacity:1}92%{transform:translate(262px,-66px);opacity:1}100%{transform:translate(268px,-70px);opacity:0}}
 
-/* ===== Item 4: services showcase ===== */
+/* ===== Item 4: services showcase. One implementation for every width: sticky visual panel + scrolling cards.
+   Desktop: panel in the left column. Phones/tablets: panel pinned under the header (40svh) while cards scroll beneath. ===== */
 .sc-list{list-style:none;padding:0;margin:0;display:grid;gap:24px}
 .sc-item{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color var(--t-micro) var(--ease),box-shadow var(--t-micro) var(--ease)}
 .sc-item .sc-num{font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--mute)}
@@ -212,22 +221,28 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 .sc-art{background:var(--cream);border-radius:16px;padding:14px}
 .sc-item .photo,.sc-item figure{margin:0}
 .sc-stage{display:none}
+.motion .showcase{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.motion .sc-stage{display:block;position:sticky;top:var(--hh);z-index:4;height:40vh;height:40svh;max-height:400px;border-radius:var(--r);overflow:hidden;background:var(--cream);box-shadow:0 0 0 10px var(--ivory)}
+.motion .sc-panel{position:absolute;inset:0;opacity:0;transition:opacity var(--t-section) var(--ease)}
+.motion .sc-panel .shot{height:100%;margin:0;border-radius:0;aspect-ratio:auto;overflow:hidden}
+.motion .sc-panel img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transform:scale(1.04);transition:transform var(--t-image) var(--ease)}
+.motion .sc-panel.on{opacity:1}.motion .sc-panel.on img{transform:none}
+.motion .sc-count{position:absolute;left:16px;bottom:8px;z-index:2;height:1.05em;overflow:hidden;font-weight:700;font-size:clamp(52px,15vw,76px);line-height:1.05;color:var(--y);-webkit-text-stroke:2px var(--ink);text-shadow:0 2px 0 #fff6}
+.motion .sc-col{display:block;transform:translateY(calc(var(--k,0)*-11.1111%));transition:transform var(--t-section) var(--ease)}
+.motion .sc-col b{display:block;height:1.05em;line-height:1.05}
+.motion .sc-item{grid-template-columns:minmax(0,1fr)}
+.motion .sc-item .sc-photo{display:none}
+.motion .sc-item.on{border-color:var(--ink);box-shadow:0 14px 36px #0000000f}
+.motion .sc-item.on .sc-num{color:var(--ink);background:var(--y);display:inline-block;padding:2px 12px;border-radius:99px}
+.motion .sc-list{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(min-width:900px){
-  .sc-item{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;padding:28px}
-  .motion .showcase{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
-  .motion .sc-stage{display:block;position:sticky;top:96px;height:min(560px,calc(100vh - 140px));border-radius:var(--r);overflow:hidden;background:var(--cream)}
-  .motion .sc-panel{position:absolute;inset:0;opacity:0;transition:opacity var(--t-section) var(--ease)}
-  .motion .sc-panel img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform var(--t-image) var(--ease)}
-  .motion .sc-panel.on{opacity:1}.motion .sc-panel.on img{transform:none}
-  .motion .sc-big{position:absolute;left:24px;bottom:12px;font-weight:700;font-size:clamp(72px,9vw,140px);line-height:1;color:var(--y);-webkit-text-stroke:2px var(--ink);transform:translateY(24px);opacity:0;transition:transform var(--t-section) var(--ease),opacity var(--t-reveal) var(--ease)}
-  .motion .sc-panel.on .sc-big{transform:none;opacity:1}
-  .motion .sc-item{grid-template-columns:1fr}
-  .motion .sc-item .sc-photo{display:none}
-  .motion .sc-item.on{border-color:var(--ink);box-shadow:0 14px 36px #0000000f}
-  .motion .sc-item.on .sc-num{color:var(--ink);background:var(--y);display:inline-block;padding:2px 12px;border-radius:99px}
+  .motion .showcase{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+  .motion .sc-stage{top:96px;height:min(560px,calc(100vh - 140px));height:min(560px,calc(100svh - 140px));max-height:none;box-shadow:none}
+  .motion .sc-count{left:24px;bottom:12px;font-size:clamp(72px,9vw,140px)}
+  .motion .sc-list{padding-bottom:0}
+  .sc-item{padding:28px}
 }
-@media(prefers-reduced-motion:reduce){.sc-panel,.sc-big,.sc-panel img{transition:none!important}}
-@media(min-width:900px){.motion .sc-panel .shot{height:100%;margin:0;border-radius:0;aspect-ratio:auto;overflow:hidden}.motion .sc-panel .shot img{aspect-ratio:auto}.motion .sc-big{z-index:1;-webkit-text-stroke:2px var(--ink);text-shadow:0 2px 0 #fff6}}
+@media(prefers-reduced-motion:reduce){.sc-panel,.sc-col,.sc-panel img{transition:none!important}}
 
 /* ===== Item 6: proof of work as visual hero ===== */
 .proof-hero{display:grid;gap:28px;align-items:center;margin:8px 0 6px}
@@ -282,27 +297,36 @@ html:not(.js) .ba-label .b-txt{display:none}html:not(.js) .ba-label .a-txt{displ
 @media(prefers-reduced-motion:reduce){.motion .finder .result>*{animation:none!important}.finder .check,.fprog::-webkit-progress-value{transition:none}}
 .finder .result>*:nth-child(1){--n:1}.finder .result>*:nth-child(2){--n:2}.finder .result>*:nth-child(3){--n:3}.finder .result>*:nth-child(4){--n:4}.finder .result>*:nth-child(5){--n:5}.finder .result>*:nth-child(6){--n:6}.finder .result>*:nth-child(7){--n:7}.finder .result>*:nth-child(8){--n:8}.finder .result>*:nth-child(9){--n:9}.finder .result>*:nth-child(10){--n:10}.finder .result>*:nth-child(11){--n:11}.finder .result>*:nth-child(12){--n:12}
 
-/* ===== Item 10: process roadmap ===== */
+/* ===== Item 10: process roadmap. Same behaviour at every width: line fills with scroll, numerals light up, the visual stays pinned
+   (under the header on narrow screens, left column on desktop) and its badge follows the step. ===== */
 .rm-big{display:none}
+.roadmap{display:grid;gap:20px;align-items:start}
+.rm-visual .banner{margin:0;position:relative}
+.rm-visual .banner img{width:100%;height:28vh;height:28svh;max-height:300px;object-fit:cover}
+.roadmap .timeline{max-width:none;position:relative;margin:0}
+.roadmap .timeline li{padding:0 0 30px 84px;min-height:64px}
+.roadmap .timeline li::before{width:auto;height:auto;left:22px;top:-4px;background:none;border-radius:0;font-size:40px;line-height:1;color:rgba(23,23,23,.28);transition:color var(--t-section) var(--ease);display:block}
+.motion-ready .rm-visual{position:sticky;top:var(--hh);z-index:3;box-shadow:0 0 0 10px var(--ivory)}
+.motion-ready .rm-big{display:block;position:absolute;left:12px;bottom:12px;height:56px;width:calc(100% - 24px);pointer-events:none}
+.motion-ready .rm-big span{position:absolute;left:0;bottom:0;display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:20px;color:var(--ink);background:var(--y);padding:4px 16px 4px 12px;border-radius:99px;opacity:0;transform:translateY(16px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-section) var(--ease)}
+.motion-ready .rm-big b{font-size:30px;line-height:1}
+.motion-ready .rm-big span.on{opacity:1;transform:none}
+.motion-ready .rm-visual .shot img{transform:scale(calc(1 + var(--tp,0)*.06))}
+.motion-ready .roadmap .timeline::after{content:'';position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--ink);transform-origin:top;transform:scaleY(var(--tp,0))}
+.motion-ready .roadmap .timeline li.on::before{color:var(--ink)}
+.motion-ready .roadmap .timeline li h3,.motion-ready .roadmap .timeline li p{transition:opacity var(--t-reveal) var(--ease)}
+.motion-ready .roadmap .timeline li:not(.on) h3,.motion-ready .roadmap .timeline li:not(.on) p{opacity:.55}
 @media(min-width:900px){
-  .roadmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-  .rm-visual{position:sticky;top:96px}
-  .rm-visual .banner{margin:0}
-  .motion-ready .rm-big{display:block;position:absolute;left:20px;bottom:16px;height:150px;width:calc(100% - 40px);pointer-events:none}
-  .motion-ready .rm-big span{position:absolute;left:0;bottom:0;display:flex;align-items:baseline;gap:14px;font-weight:700;font-size:28px;color:var(--ink);background:var(--y);padding:6px 20px 6px 16px;border-radius:99px;opacity:0;transform:translateY(16px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-section) var(--ease)}
-  .motion-ready .rm-big b{font-size:44px;line-height:1}
-  .motion-ready .rm-big span.on{opacity:1;transform:none}
-  .rm-visual .banner{position:relative}
-  .motion-ready .rm-visual .shot img{transform:scale(calc(1 + var(--tp,0)*.06))}
-  .roadmap .timeline{max-width:none;position:relative;margin:0}
+  .roadmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+  .motion-ready .rm-visual{top:96px;box-shadow:none}
+  .rm-visual .banner img{height:auto;max-height:none;aspect-ratio:auto}
+  .motion-ready .rm-big{left:20px;bottom:16px;height:150px;width:calc(100% - 40px)}
+  .motion-ready .rm-big span{gap:14px;font-size:28px;padding:6px 20px 6px 16px}
+  .motion-ready .rm-big b{font-size:44px}
   .roadmap .timeline li{padding:0 0 38px 120px;min-height:84px}
-  .roadmap .timeline li::before{width:auto;height:auto;left:28px;top:-6px;background:none;border-radius:0;font-size:56px;line-height:1;color:rgba(23,23,23,.28);transition:color var(--t-section) var(--ease);display:block}
-  .motion-ready .roadmap .timeline::after{content:'';position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--ink);transform-origin:top;transform:scaleY(var(--tp,0))}
-  .motion-ready .roadmap .timeline li.on::before{color:var(--ink)}
-  .motion-ready .roadmap .timeline li h3,.motion-ready .roadmap .timeline li p{transition:opacity var(--t-reveal) var(--ease)}
-  .motion-ready .roadmap .timeline li:not(.on) h3,.motion-ready .roadmap .timeline li:not(.on) p{opacity:.55}
+  .roadmap .timeline li::before{left:28px;top:-6px;font-size:56px}
 }
-@media(prefers-reduced-motion:reduce){.rm-big{display:none!important}.roadmap .timeline::after{display:none}.roadmap .timeline li,.roadmap .timeline li *{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.rm-big{display:none!important}.roadmap .timeline::after{display:none}.roadmap .timeline li,.roadmap .timeline li *{opacity:1!important}.rm-visual{position:static!important}}
 
 /* ===== Item 11: real people ===== */
 .people .people-copy{--stagger:260ms}
@@ -352,3 +376,65 @@ html:not(.js) .fprog-wrap{display:none}
   .people-photo .shot img{height:100%;min-height:380px;aspect-ratio:auto;object-fit:cover}
 }
 @media(max-width:899px){.people-photo{order:-1}.people-photo .shot img{aspect-ratio:4/3;object-fit:cover;width:100%}}
+
+/* ===== hero eyebrow: one line at every width. Text is 31em wide in sentence case (.02em tracking), 35.5em uppercase (.04em), 41em uppercase (.14em),
+   so the size is the container width divided by that, with a small safety margin. ===== */
+:has(>.eyebrow){container-type:inline-size}
+.eyebrow{letter-spacing:.04em;font-size:clamp(9.5px,2.7vw,13px)}
+@supports (width:1cqw){.eyebrow{font-size:clamp(8.5px,2.75cqw,13px)}}
+@media(min-width:1100px){.eyebrow{letter-spacing:.14em}@supports (width:1cqw){.eyebrow{font-size:clamp(8.5px,2.38cqw,13px)}}}
+@media(max-width:479px){
+  .eyebrow{text-transform:none;letter-spacing:.02em;font-size:clamp(9.5px,3vw,13px)}
+  @supports (width:1cqw){.eyebrow{font-size:clamp(8.5px,3.12cqw,13px)}}
+}
+.hero-home .tags{row-gap:12px}
+
+/* ===== hero spacing on narrow screens: 24px rhythm, full-width buttons 16px apart, photo 32px below ===== */
+@media(max-width:899px){
+  .hero .split{gap:32px}
+  .hero .split>div:first-child>*{margin-top:0;margin-bottom:0}
+  .hero .split>div:first-child>*+*{margin-top:24px}
+  .hero .btn-row{flex-direction:column;align-items:stretch;gap:16px}
+  .hero .btn-row .btn{width:100%}
+}
+
+/* ===== mobile menu drawer ===== */
+.nav-close{display:none}
+@media(max-width:1120px){
+  .js .nav-close{display:flex;align-items:center;justify-content:flex-end;gap:8px;align-self:stretch;min-height:52px;background:none;border:0;border-bottom:1px solid var(--line);padding:0 4px;font:700 15px var(--font);color:var(--ink);cursor:pointer}
+  .js #nav>a:not(.btn),.js #nav summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;margin:0;font-size:17px;border-bottom:1px solid var(--line);text-decoration:none}
+  .js #nav summary::after{content:"▾";transition:transform var(--t-micro) var(--ease)}
+  .js #nav details[open]>summary::after{transform:rotate(180deg)}
+  .js #nav details{margin:0;border-radius:0}.js #nav summary{border-radius:0}
+  .js #nav .panel{padding:4px 0 8px 12px;gap:0;background:none}
+  .js #nav .panel a{display:flex;align-items:center;min-height:48px;padding:0 8px;border-radius:10px;font-size:15px}
+  .js #nav>.btn{width:100%;margin-top:24px}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open::after{content:'';position:fixed;left:0;right:0;bottom:0;top:var(--hh);background:rgba(23,23,23,.35);z-index:15}
+}
+
+/* ===== typography: balanced headings, tidy paragraph endings ===== */
+h1,h2,h3,.lead{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* ===== phone tap targets (44px) and spacing after forms; hit areas grow without moving the visible text ===== */
+form+p,form+.more{margin-top:24px}
+.check span{min-width:0}
+.check{min-height:44px;align-items:center}.check input{margin-top:0}
+@media(max-width:899px){
+}
+@media(max-width:1100px){
+  a.chip{padding:13px 16px;margin:0 8px 10px 0;line-height:1.3}
+  .bubbles summary{min-height:44px;box-sizing:border-box}
+}
+@media(max-width:1100px){
+  .foot li{padding:0}.foot li a,.foot .link{display:inline-flex;align-items:center;min-height:44px}
+  .contact-links a,.foot address a{display:inline-flex;align-items:center;min-height:44px}
+  .foot address span{padding:8px 0}
+  .link{min-height:44px;display:inline-flex;align-items:center}
+  main details>summary:not(.mega){padding-block:12px;box-sizing:border-box}
+}
+@media(max-width:1100px){
+  .toggle button{min-height:44px}
+  .more{position:relative}.more::before{content:'';position:absolute;inset:-12px -6px}
+}

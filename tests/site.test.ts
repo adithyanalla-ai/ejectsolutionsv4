@@ -197,3 +197,15 @@ test('motion: fonts stay Poppins 600/700 only in the motion layer', () => {
   for (const m of css.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(['600', '700'].includes(m[1]), `weight ${m[1]}`);
   assert.ok(!/font-family:(?!var\(--font\))/.test(css.replace(/font-family:var\(--font\)/g, '')) );
 });
+
+test('mobile: drawer has a close button, hero eyebrow cannot wrap, scroll effects are not gated by screen width', () => {
+  for (const [path, h] of html) assert.ok(/<nav id="nav"[^>]*><button class="nav-close"/.test(h), `${path} drawer close button`);
+  const css = readFileSync(join(root, 'public/styles.css'), 'utf8') + readFileSync(join(root, 'public/motion.css'), 'utf8');
+  assert.ok(/\.eyebrow\{[^}]*white-space:nowrap/.test(css), 'eyebrow nowrap');
+  assert.ok(/env\(safe-area-inset-bottom/.test(css), 'safe-area padding for the WhatsApp pill');
+  const js = readFileSync(join(root, 'public/motion.js'), 'utf8');
+  assert.ok(!/if \(innerWidth\s*<\s*\d+\)\s*return/.test(js), 'no width gate that disables showcase, roadmap or Eject Path');
+  assert.ok(/\.motion \.hero-home \.tags li\{[^}]*chip-float/.test(css), 'hero loops live under .motion, which boot.js never sets for reduced motion');
+  const home = html.get('/')!;
+  assert.equal((home.match(/class="sc-item/g) || []).length, 9, 'nine service cards stay in the HTML');
+});
