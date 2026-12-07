@@ -24,6 +24,10 @@ export type Page = {
 };
 
 export const abs = (path: string): string => settings.siteUrl + path;
+/** Phone, email and (optionally) address as separate stacked list items. */
+export const contactList = (withAddress: boolean): string =>
+  `<ul class="contact-list"><li><a href="tel:${settings.phoneTel}">${esc(settings.phoneDisplay)}</a></li><li><a class="mail" href="mailto:${settings.email}">${esc(settings.email)}</a></li>${withAddress ? `<li class="addr">${esc(addressLine)}</li>` : ''}</ul>`;
+
 export const waLink = (text: string): string => `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`;
 
 const P: Record<IconName, string> = {
@@ -137,7 +141,7 @@ const header = (): string => `<header><div class="wrap bar"><a href="/" class="b
 ${nav()}</div></header>`;
 
 const footer = (): string => `<footer><div class="wrap foot"><div class="fbrand"><img src="/brand/logo.webp" alt="Eject Solutions" width="116" height="56" loading="lazy"><p><b>${esc(settings.tagline)}</b></p><p>Technology, automation, marketing, software, security, people and research solutions from Hyderabad.</p>
-<address class="contact-links"><a href="tel:${settings.phoneTel}">${esc(settings.phoneDisplay)}</a><a href="mailto:${settings.email}">${esc(settings.email)}</a><span>${esc(addressLine)}</span></address></div>
+<address>${contactList(true)}</address></div>
 <nav aria-label="All services"><h2>All services</h2><ul>${services.map((s) => `<li><a href="/services/${s.slug}">${esc(s.name)}</a></li>`).join('')}</ul></nav>
 <nav aria-label="Industries we serve"><h2>Industries we serve</h2><ul>${industries.map((i) => `<li><a href="/industries/${i.slug}">${esc(i.name)}</a></li>`).join('')}<li><a href="/hyderabad-and-india">Hyderabad and across India</a></li></ul></nav>
 <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="/about">About Us</a></li><li><a href="/work">Our Work</a></li><li><a href="/blog">Resources</a></li><li><a href="/solutions">Solution Finder</a></li><li><a href="/assessment">Readiness Assessment</a></li><li><a href="/start">Project Brief</a></li><li><a href="/careers">Careers</a></li><li><a href="/internships">Internship Applications</a></li><li><a href="/research">Research Enquiries</a></li><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms and Conditions</a></li><li><button class="link" data-cookie type="button">Cookie preferences</button></li></ul></nav></div>

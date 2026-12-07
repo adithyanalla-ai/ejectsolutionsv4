@@ -11,7 +11,7 @@ import {
 } from '../content/site.ts';
 import { settings, addressLine } from './db.ts';
 import { esc, fmtDate, inline, md, plain, words } from './html.ts';
-import { abs, breadcrumbHtml, icon, localBusinessNode, waLink } from './layout.ts';
+import { abs, breadcrumbHtml, contactList, icon, localBusinessNode, waLink } from './layout.ts';
 import type { Crumb, Page } from './layout.ts';
 
 const og = (img: string) => `/images/og/${img}.jpg`;
@@ -65,7 +65,7 @@ const hero = (o: { eyebrow: string; h1: string; lead: string; img: string; alt: 
   `<section class="hero ${o.tint ?? 'cream'}"><div class="wrap split"><div><p class="eyebrow">${esc(o.eyebrow)}</p><h1>${esc(o.h1)}</h1><p class="lead">${esc(o.lead)}</p><p class="btn-row row"><a class="btn" href="${waLink(o.waText)}">Chat on WhatsApp</a><a class="btn ghost" href="${o.how ?? '#how'}">See how it works</a></p></div>${photo(o.img, o.alt, { hero: true })}</div></section>`;
 
 const aside = (wa: string): string =>
-  `<aside class="aside card" aria-label="Talk to us"><h3>Talk to us</h3><p>Tell us what you are working on and we will suggest a sensible first step.</p><p class="btn-row row"><a class="btn" href="${waLink(wa)}">Chat on WhatsApp</a><a class="btn ghost" href="/contact">Send an enquiry</a></p><p class="fine contact-links"><a href="tel:${settings.phoneTel}">${esc(settings.phoneDisplay)}</a><a href="mailto:${settings.email}">${esc(settings.email)}</a></p></aside>`;
+  `<aside class="aside card" aria-label="Talk to us"><h3>Talk to us</h3><p>Tell us what you are working on and we will suggest a sensible first step.</p><p class="btn-row row"><a class="btn" href="${waLink(wa)}">Chat on WhatsApp</a><a class="btn ghost" href="/contact">Send an enquiry</a></p><div class="fine">${contactList(false)}</div></aside>`;
 
 const steps = (list: [string, string][]): string => `<ol class="steps">${list.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`;
 
@@ -247,7 +247,7 @@ const industriesIndex = (): Page => {
 const aboutPage = (): Page => {
   const main =
     sec('', `<div class="head"><h1>People first. Technology with purpose.</h1><p class="lead">Eject Solutions listens before recommending technology.</p></div><div class="two even">${photo('brand-story', 'Consultant listening to a business owner', { caption: 'We listen first' })}${photo('how-we-work', 'Team arranging notes on a glass wall', { caption: 'Then we plan' })}</div>`) +
-    sec('soft', `<div class="intro"><div class="prose"><h2>Our story</h2>${md(aboutStory)}</div><aside class="aside card"><h3>Find us</h3><p><b>${esc(settings.name)}</b><br>${esc(addressLine)}</p><p class="fine contact-links"><a href="tel:${settings.phoneTel}">${esc(settings.phoneDisplay)}</a><a href="mailto:${settings.email}">${esc(settings.email)}</a></p><p class="btn-row row"><a class="btn" href="${waLink('Hello Eject Solutions.')}">Chat on WhatsApp</a></p></aside></div>`) +
+    sec('soft', `<div class="intro"><div class="prose"><h2>Our story</h2>${md(aboutStory)}</div><aside class="aside card"><h3>Find us</h3><p><b>${esc(settings.name)}</b><br>${esc(addressLine)}</p><div class="fine">${contactList(false)}</div><p class="btn-row row"><a class="btn" href="${waLink('Hello Eject Solutions.')}">Chat on WhatsApp</a></p></aside></div>`) +
     sec('', `${heading('How we think about the work')}<div class="why">${why.map((w, i) => `<div><span>0${i + 1}</span>${w}</div>`).join('')}</div>`) +
     proofBlock() + domainsStrip() +
     sec('soft', `${heading('What we do')}${`<ul class="chips">${services.map((s) => `<li><a class="chip" href="/services/${s.slug}">${esc(s.name)}</a></li>`).join('')}</ul>`}<p>Read how we work in Hyderabad and beyond on our <a href="/${hyderabadPage.slug}">Hyderabad and across India</a> page.</p>`) +
@@ -271,7 +271,7 @@ const blogIndex = (): Page => {
 
 const contactPage = (): Page =>
   simple('/contact', 'Contact Eject Solutions | Hyderabad', 'Contact Eject Solutions in Kukatpally, Hyderabad by WhatsApp, phone, email or enquiry form. Tell us what you are working on.', 'Contact Us',
-    sec('', `<div class="split top"><div><div class="head"><h1>Tell us what you are working on.</h1></div><p class="btn-row row"><a class="btn" href="${waLink('Hello Eject Solutions.')}">Connect on WhatsApp</a></p><address class="contact contact-links"><a href="tel:${settings.phoneTel}">${esc(settings.phoneDisplay)}</a><a href="mailto:${settings.email}">${esc(settings.email)}</a><span>${esc(addressLine)}</span></address></div>${fullForm('contact')}</div>`),
+    sec('', `<div class="split top"><div><div class="head"><h1>Tell us what you are working on.</h1></div><p class="btn-row row"><a class="btn" href="${waLink('Hello Eject Solutions.')}">Connect on WhatsApp</a></p><address class="contact">${contactList(true)}</address></div>${fullForm('contact')}</div>`),
     { ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Eject Solutions', url: abs('/contact'), mainEntity: localBusinessNode() }] });
 
 const careersPage = (): Page =>

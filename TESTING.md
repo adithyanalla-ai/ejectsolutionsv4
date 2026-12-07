@@ -2,7 +2,7 @@
 
 Only what was actually run is listed here.
 
-## Automated (`npm test`, 20 checks, all passing; `tsc` clean)
+## Automated (`npm test`, 21 checks, all passing; `tsc` clean)
 
 Run against the generated HTML in-process (`tests/site.test.ts`):
 
@@ -62,6 +62,13 @@ Measured, not eyeballed:
 - **Contact form** still produces a `wa.me/919550194749` hand-off link (the real WhatsApp page was not opened).
 
 Known limits: hero parallax and the industry-tile hover zoom stay pointer or desktop only (hover cannot happen on touch); magnetic buttons are pointer-fine only. 320px eyebrow is 9px (see above).
+
+## Footer contact block (Chromium via Playwright, local server)
+
+- Phone, email and address are now separate `<li>` items in `ul.contact-list` (footer, Contact page, "Talk to us" aside on service pages, "Find us" on About). Same markup from one helper in `layout.ts`.
+- Measured at 320, 360, 390, 412, 768, 1024 and 1440 on `/`, `/contact`, `/about` and a service page: phone, email and address have different top offsets on every list; gap between items is 12px; each link's box is as wide as its text (underline hugs the words); no list overflows; no horizontal scroll on any of those pages at any of those widths; no console errors.
+- Footer: 52px between the contact block and the "All services" heading when stacked (20px padding plus the 32px grid gap). At 390 the last footer link ends at y=638 against the pill top at y=740, so the pill does not cover it (footer bottom padding 84px plus the safe-area inset). The pill is not shown at 1440.
+- Not tested: real devices, Safari, a device with a non-zero safe-area inset (the inset was 0 in Chromium).
 
 ## Not tested
 

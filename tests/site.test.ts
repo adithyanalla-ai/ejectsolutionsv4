@@ -209,3 +209,11 @@ test('mobile: drawer has a close button, hero eyebrow cannot wrap, scroll effect
   const home = html.get('/')!;
   assert.equal((home.match(/class="sc-item/g) || []).length, 9, 'nine service cards stay in the HTML');
 });
+
+test('contact details are stacked list items, never links run together', () => {
+  for (const [path, h] of html) {
+    assert.ok(!/contact-links/.test(h), `${path} old inline contact markup`);
+    assert.ok(/<footer>[\s\S]*<ul class="contact-list"><li><a href="tel:[^"]+">[^<]+<\/a><\/li><li><a class="mail" href="mailto:[^"]+">[^<]+<\/a><\/li><li class="addr">/.test(h), `${path} footer contact list`);
+  }
+  assert.ok(html.get('/contact')!.includes(`href="mailto:${settings.email}"`));
+});
