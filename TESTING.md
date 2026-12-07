@@ -2,7 +2,7 @@
 
 Only what was actually run is listed here.
 
-## Automated (`npm test`, 19 checks, all passing)
+## Automated (`npm test`, 20 checks, all passing; `tsc` clean)
 
 Run against the generated HTML in-process (`tests/site.test.ts`):
 
@@ -47,13 +47,30 @@ Run against the generated HTML in-process (`tests/site.test.ts`):
 - 42 pages at the six widths: no horizontal overflow, no console errors. JavaScript disabled and reduced motion: all text visible. Forms still open WhatsApp on the settings number.
 - Not measured: Lighthouse, Safari, Firefox, screen readers.
 
+## Phone pass (third round; Chromium via Playwright, local static server, touch + `isMobile` contexts)
+
+Measured, not eyeballed:
+
+- **Services showcase, one implementation.** Scrolled at 390x844 (touch) and 1440x900 and read the state at the same eight scroll fractions. Sticky panel pins under the header (338px = 40svh at 390; 560px at 1440), active card index and `--k` advance 0 to 8 in step on both, the panel image cross-fades, the number column rolls, and each illustration plays when its card passes the reading line. No horizontal overflow at either width. All nine cards remain real links in the HTML.
+- **Hero eyebrow on one line**, `scrollWidth <= clientWidth` on the home, a service, an industry and a blog page at 320, 360, 375, 390, 412, 430, 768, 1024, 1440 and 1920: all pass. Rendered size: 9.0px at 320, 10.2px at 360, 11.2px at 390, 12.4px at 430, 13px at 768 and up. **At 320px it is 9px**, under the 10px target; the 55-character line does not fit any larger without wrapping or dropping words. Sentence case below 480px, uppercase above.
+- **Hero loops.** Chip tops sampled 2.5s apart move by 3 to 4px and the photo width changes by about 1px (push-in); four chips overlap neither the headline, the paragraph, the buttons nor each other at 390. `animation-play-state` is `paused` when the hero is scrolled away and `running` when it returns. Hidden-tab pause relies on the same class toggle and was not separately simulated.
+- **WhatsApp pill** at 390: 162x48, 12px from the right and bottom edge, hidden while the menu is open and while a form field is focused. Walking the home, contact and a service page in 300px steps, it never sat on top of a visible button (the only overlaps were buttons inside closed `<details>`, which are not visible). The cookie banner is hidden in this build (no analytics ID is configured), so its position above the pill (CSS: 72px up) was not measured.
+- **Drawer** at 390: every row 52px, left edges aligned, no yellow strip, Close button works, Escape and tap-outside close it, page does not scroll while it is open (`scrollY` stayed 0 on wheel), Services opens inline with a height transition (52px to 595px over about 400ms), the CTA is full width with 24px above it.
+- **Audit** of all 42 pages at 320, 360, 375, 390, 412, 430, 768 and 1024: no horizontal overflow, no stretched images, no console errors. After fixes, no interactive element under 44px except inline links inside running text (exempt) and `.more` links, which keep their visible size and get an invisible 44px hit area. Fixed in this round: chips (32 to 44px), footer contact links and Cookie preferences, FAQ and challenge summaries, before/after toggle, 0px gap between the careers form and the link under it.
+- **JavaScript disabled** (home, a service page, contact at 390): no hidden text, no overflow, showcase cards all present. **Reduced motion** (390 and 1440): no running animations, no hidden text, showcase and roadmap static, proof figure reads `350+`.
+- **SEO unchanged:** titles, descriptions, canonicals, Open Graph titles and JSON-LD compared with the previous build for all 42 pages: identical; sitemap identical.
+- **Contact form** still produces a `wa.me/919550194749` hand-off link (the real WhatsApp page was not opened).
+
+Known limits: hero parallax and the industry-tile hover zoom stay pointer or desktop only (hover cannot happen on touch); magnetic buttons are pointer-fine only. 320px eyebrow is 9px (see above).
+
 ## Not tested
 
 - The live Vercel deployment (this was only served locally).
 - Real devices, Safari, Firefox, screen readers, and automated contrast tooling. Colours were chosen to meet WCAG AA by calculation but were not machine-audited.
 - Page speed scores (Lighthouse), Google rich-result validation, social card previews.
 - Sending a real WhatsApp message; the static site only builds the link.
-- Reduced-motion behaviour was implemented in CSS and JS but not separately screen-tested.
+- Reduced motion and JavaScript-off were checked in Chromium emulation only.
+- iOS Safari rubber-banding, dynamic toolbar resize (`dvh`/`svh` behaviour) and real touch scrolling were not tested; Chromium emulation does not reproduce them.
 
 - Safari, Firefox, real phones; View Transitions and `details` easing degrade to instant in browsers without support.
 - Keyboard walk-through was checked for focus outlines only, not with a screen reader.

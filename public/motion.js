@@ -12,7 +12,7 @@
   const ticks = [];
 
   /* ---- scroll reveal ---- */
-  const revealEls = $$('.reveal,[data-rv],.art,[data-count]');
+  const revealEls = $$('.reveal,[data-rv],.art,[data-count]').filter((el) => !el.closest('.sc-art')); // showcase illustrations are triggered by the reading line below
   const counters = new Map();
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   const runCount = (el) => {
@@ -102,12 +102,11 @@
       var el = document.getElementById(id); if (!el) return;
       var h = el.querySelector('h2,.tagline-big') || el, r = h.getBoundingClientRect();
       tops[i] = r.top + scrollY - zt + r.height / 2;
-      dots[i].style.top = Math.max(16, Math.min(zh - 30, tops[i] - 7)) + 'px';
+      var hd = dots[i].offsetHeight / 2 || 5; dots[i].style.top = Math.max(16, Math.min(zh - 16 - hd * 2, tops[i] - hd)) + 'px';
     });
     tick(true);
   }
   function tick(force) {
-    if (innerWidth < 1100) return;
     if (!animate) { zone.style.setProperty('--pp', '1'); dots.forEach(function (d) { d.classList.add('on'); }); return; }
     var top = zone.getBoundingClientRect().top;
     var np = Math.max(0, Math.min(1, (innerHeight * 0.35 - top) / zh));
@@ -124,36 +123,25 @@
   if (animate) window.__ejectTicks.push(tick);
 })();
 
-/* Items 4 and 5: services showcase active state */
+/* Items 4 and 5: services showcase. Same logic at every width: the card whose top has passed the reading line (45% of the viewport,
+   or just under the pinned panel on narrow screens) becomes active; panel cross-fades, number rolls, illustration plays once. */
 (function () {
   var sc = document.querySelector('.showcase');
-  if (!sc || !window.__ejectTicks) return;
-  var items = [].slice.call(sc.querySelectorAll('.sc-item')), panels = [].slice.call(sc.querySelectorAll('.sc-panel')), cur = -1;
+  if (!sc || !window.__ejectTicks || !window.__ejectMotion) return;
+  var items = [].slice.call(sc.querySelectorAll('.sc-item')), panels = [].slice.call(sc.querySelectorAll('.sc-panel')), stage = sc.querySelector('.sc-stage'), cur = -1;
   function tick() {
-    if (innerWidth < 900) return;
-    var mid = innerHeight * 0.5, best = 0, bd = 1e9;
-    items.forEach(function (el, i) { var r = el.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    var l = innerHeight * 0.45;
+    if (stage && innerWidth < 900) l = Math.max(l, stage.getBoundingClientRect().bottom + 12);
+    var best = 0;
+    for (var i = 0; i < items.length; i++) if (items[i].getBoundingClientRect().top <= l) best = i;
+    var r = sc.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) { var art = items[best].querySelector('.art'); if (art) art.classList.add('in'); }
     if (best === cur) return; cur = best;
     items.forEach(function (el, i) { el.classList.toggle('on', i === best); });
     panels.forEach(function (el, i) { el.classList.toggle('on', i === best); });
+    sc.style.setProperty('--k', best);
   }
   window.__ejectTicks.push(tick); tick();
-})();
-
-/* Item 9: finder progress */
-(function () {
-  document.querySelectorAll('[data-finder]').forEach(function (box) {
-    var form = box.querySelector('form'); if (!form) return;
-    var pr = box.querySelector('.fprog'), tx = box.querySelector('.fprog-wrap span'); if (!pr || !tx) return;
-    var touched = {};
-    function upd() {
-      var n = 0; ['type', 'budget', 'timeline'].forEach(function (k) { if (touched[k]) n++; });
-      if (form.querySelector('[name=need]:checked')) n++;
-      pr.value = n; tx.textContent = n + ' of 4 answered';
-    }
-    form.addEventListener('change', function (e) { if (e.target.name) touched[e.target.name] = true; upd(); });
-    upd();
-  });
 })();
 
 /* Item 10: process roadmap (desktop only) */
@@ -162,7 +150,6 @@
   if (!ol || !window.__ejectTicks) return;
   var lis = [].slice.call(ol.querySelectorAll('li')), big = [].slice.call(document.querySelectorAll('.rm-big span')), box = ol.parentNode, cur = -1;
   function tick() {
-    if (innerWidth < 900) return;
     var r = ol.getBoundingClientRect(), p = (innerHeight * 0.55 - r.top) / r.height; p = Math.max(0, Math.min(1, p));
     box.style.setProperty('--tp', p.toFixed(4));
     var idx = Math.min(lis.length - 1, Math.floor(p * lis.length));
@@ -187,4 +174,14 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('in'); io.disconnect(); } }, { threshold: 0.05 });
     if (f.getBoundingClientRect().top < innerHeight) f.classList.add('in'); else io.observe(f);
   }
+})();
+
+/* hero loops: pause when the hero is off screen or the tab is hidden */
+(function () {
+  var hero = document.querySelector('.hero-home');
+  if (!hero || !window.__ejectMotion) return;
+  var vis = true, tab = true;
+  function apply() { hero.classList.toggle('paused', !(vis && tab)); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; apply(); }).observe(hero);
+  document.addEventListener('visibilitychange', function () { tab = !document.hidden; apply(); });
 })();

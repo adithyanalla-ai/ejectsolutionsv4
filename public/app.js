@@ -4,10 +4,16 @@ const el = (tag, text, attrs = {}) => { const e = document.createElement(tag); i
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // navigation
-const burger = $('.burger'), nav = $('#nav');
-const menu = (open) => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+const burger = $('.burger'), nav = $('#nav'), root = document.documentElement;
+const menu = (open) => {
+  nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); root.classList.toggle('menu-open', open);
+  if (!open) $$('#nav details').forEach((d) => (d.open = false));
+};
 burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu(false); $$('#nav details').forEach((d) => (d.open = false)); } });
+const closeBtn = $('.nav-close'); if (closeBtn) closeBtn.addEventListener('click', () => { menu(false); burger.focus(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const was = nav.classList.contains('open'); menu(false); if (was) burger.focus(); } });
+document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !e.target.closest('#nav, .burger')) menu(false); });
+matchMedia('(min-width: 1121px)').addEventListener('change', (m) => { if (m.matches) menu(false); });
 $$('#nav details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('#nav details').forEach((o) => { if (o !== d) o.open = false; }); }));
 document.addEventListener('click', (e) => { if (!e.target.closest('#nav')) $$('#nav details').forEach((d) => (d.open = false)); });
 
@@ -125,3 +131,20 @@ $$('[data-consent]').forEach((b) => (b.onclick = () => { const was = store.get()
 // preselect a service from ?service=
 const wanted = new URLSearchParams(location.search).get('service');
 if (wanted && document.body.dataset.static) { const names = $$(`a[href="/services/${CSS.escape(wanted)}"]`).map((a) => a.textContent.trim()); $$('[name=services]').forEach((c) => { if (names.includes(c.value)) c.checked = true; }); }
+
+// whatsapp pill: hide while typing in a field, and while a primary button sits in the band under it
+(() => {
+  const wa = $('.wa-sticky'); if (!wa) return;
+  document.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')) root.classList.add('typing'); });
+  document.addEventListener('focusout', () => root.classList.remove('typing'));
+  if (!('IntersectionObserver' in window)) return;
+  const prim = $$('main .btn, footer .btn, .cookie .btn'), hit = new Set(); let io;
+  const make = () => {
+    if (io) io.disconnect(); hit.clear(); root.classList.remove('wa-hide');
+    if (getComputedStyle(wa).display === 'none') return;
+    const band = wa.offsetHeight + 24;
+    io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? hit.add(e.target) : hit.delete(e.target))); root.classList.toggle('wa-hide', hit.size > 0); }, { rootMargin: `${-Math.max(0, innerHeight - band)}px 0px 0px 0px` });
+    prim.forEach((b) => io.observe(b));
+  };
+  make(); addEventListener('resize', make);
+})();
