@@ -2,7 +2,7 @@
 
 Only what was actually run is listed here.
 
-## Automated (`npm test`, 20 checks, all passing; `tsc` clean)
+## Automated (`npm test`, 23 checks, all passing; `tsc` clean)
 
 Run against the generated HTML in-process (`tests/site.test.ts`):
 
@@ -62,6 +62,39 @@ Measured, not eyeballed:
 - **Contact form** still produces a `wa.me/919550194749` hand-off link (the real WhatsApp page was not opened).
 
 Known limits: hero parallax and the industry-tile hover zoom stay pointer or desktop only (hover cannot happen on touch); magnetic buttons are pointer-fine only. 320px eyebrow is 9px (see above).
+
+## Footer contact block (Chromium via Playwright, local server)
+
+- Phone, email and address are now separate `<li>` items in `ul.contact-list` (footer, Contact page, "Talk to us" aside on service pages, "Find us" on About). Same markup from one helper in `layout.ts`.
+- Measured at 320, 360, 390, 412, 768, 1024 and 1440 on `/`, `/contact`, `/about` and a service page: phone, email and address have different top offsets on every list; gap between items is 12px; each link's box is as wide as its text (underline hugs the words); no list overflows; no horizontal scroll on any of those pages at any of those widths; no console errors.
+- Footer: 52px between the contact block and the "All services" heading when stacked (20px padding plus the 32px grid gap). At 390 the last footer link ends at y=638 against the pill top at y=740, so the pill does not cover it (footer bottom padding 84px plus the safe-area inset). The pill is not shown at 1440.
+- Not tested: real devices, Safari, a device with a non-zero safe-area inset (the inset was 0 in Chromium).
+
+## Compact home hero (Chromium via Playwright, touch mobile emulation, local server)
+
+Hero section height at 390px wide: **1075px before, 811px after** (my measurement of the section; I could not reproduce the ~1,500px figure in the brief). Other widths after: 320 = 834, 360 = 791, 412 = 815, 430 = 837. At 768x1024 it is 628px and at 1024x768 it is 593px (before: 1024 wide was 656).
+
+Asserted at 320x740, 360x800, 390x844, 412x915 and 430x900:
+- eyebrow on one line, no horizontal overflow, no console errors;
+- headline fully, and from 360 up both buttons (48px tall, one row 60/40 from 360 up, stacked at 320) and the top of the photo, inside the first screen;
+- gaps: 12px eyebrow to headline, 11 to 12px headline to paragraph, 20px above the buttons, 28px below to the proof line;
+- three floating pills (Hyderabad bottom-left, India top-right, reporting lifted onto the table at bottom-right); none overlaps the headline, paragraph, proof line, buttons, another pill, or an estimated faces region (middle 10 to 98% wide, 20 to 62% high of the photo); the fourth chip stays in the HTML, visually hidden;
+- the three loop animations still run; Eject Path dots are 8px and sit 4px from the screen edge;
+- the WhatsApp pill is hidden whenever it would sit over the hero photo, a pill or a button (checked at four scroll positions per width).
+- Tablets: two columns at 768x1024 and 1024x768, pills on the photo, no overlaps, hero shorter than the screen.
+- JavaScript disabled and reduced motion at 390: all hero content visible; no running animations under reduced motion.
+
+Limits: the paragraph is shown in full and takes 5 to 7 lines (7 at 320, 6 at 390, 5 at 412), not 4; I did not add a Read more toggle. The "faces region" is an estimate from the image, not face detection. Real devices and Safari were not tested.
+
+## Hero buttons and entrance (Chromium via Playwright, touch mobile emulation, local server)
+
+- Home hero at 320, 340, 360, 375, 390, 412, 430, 600 and 767px wide: both buttons are the same width and 48px tall; the first button's left edge equals the paragraph's left edge and the second's right edge equals the photo's right edge (within 0.1px); 12px between them (10px stacked at 320, as asked below 340); 24px above the row; 14px text, same radius, centred, no underline; 14px arrow in both; labels on one line and nothing overflows its button; no horizontal overflow; no console errors.
+- Short labels are used below 560px: "Get Started" and "Our Solutions". **This differs from the brief in two ways:** the brief's example "Solve Your Challenge" does not fit one line at 390 to 412px next to the arrow (needs about 145px, only 133 to 144px is available), and the full labels do not fit two columns until about 540px, so the switch is at 560px, not 480px. Every link keeps the full label in `aria-label`.
+- Entrance, read from computed styles on fresh loads at 390px: at 600ms button 1 is at 65% opacity and 5px below its place while button 2 is still invisible and 14px down; at 900ms both are essentially landed; at 1200 and 1800ms both are at rest. Timeline: eyebrow 0, headline lines 100/200ms, paragraph 420, buttons 540/660, arrow nudge (3px, 200ms) after each lands, proof line 780, photo 900 (700ms), pills 950 to 1190. The photo and pills therefore enter later than before on every width including desktop. Only opacity and transform animate on the buttons.
+- Hover (desktop pointer, 1280px): primary background goes from #FFC914 to #F2B800 and its arrow moves 4px; secondary fills yellow; no underline. Active scale .98 is in the CSS but was not exercised.
+- JavaScript disabled and reduced motion at 390: hero buttons, headline, paragraph and proof line are fully opaque at 150ms; no running animations under reduced motion.
+- All 42 pages at 320, 340, 360, 390, 430 and 767px: 420 two-button rows (hero, service and industry heroes, Talk to us, call-to-action bands, closing call-to-action, services page) have equal widths and heights, aligned edges when stacked, single-line labels and no overflow. The hidden Back button in the brief form is excluded (zero width).
+- Not tested: real devices, Safari. The "Get Started" and "WhatsApp" style short labels are my wording; the owner has not reviewed them.
 
 ## Not tested
 

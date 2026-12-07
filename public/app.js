@@ -138,7 +138,7 @@ if (wanted && document.body.dataset.static) { const names = $$(`a[href="/service
   document.addEventListener('focusin', (e) => { if (e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')) root.classList.add('typing'); });
   document.addEventListener('focusout', () => root.classList.remove('typing'));
   if (!('IntersectionObserver' in window)) return;
-  const prim = $$('main .btn, footer .btn, .cookie .btn'), hit = new Set(); let io;
+  const prim = $$('main .btn, footer .btn, .cookie .btn, .hero-home .hero-photo, .hero-home .tags li'), hit = new Set(); let io;
   const make = () => {
     if (io) io.disconnect(); hit.clear(); root.classList.remove('wa-hide');
     if (getComputedStyle(wa).display === 'none') return;
