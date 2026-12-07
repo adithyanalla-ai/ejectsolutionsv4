@@ -2,7 +2,7 @@
 
 Only what was actually run is listed here.
 
-## Automated (`npm test`, 23 checks, all passing; `tsc` clean)
+## Automated (`npm test`, 24 checks, all passing; `tsc` clean)
 
 Run against the generated HTML in-process (`tests/site.test.ts`):
 
@@ -95,6 +95,27 @@ Limits: the paragraph is shown in full and takes 5 to 7 lines (7 at 320, 6 at 39
 - JavaScript disabled and reduced motion at 390: hero buttons, headline, paragraph and proof line are fully opaque at 150ms; no running animations under reduced motion.
 - All 42 pages at 320, 340, 360, 390, 430 and 767px: 420 two-button rows (hero, service and industry heroes, Talk to us, call-to-action bands, closing call-to-action, services page) have equal widths and heights, aligned edges when stacked, single-line labels and no overflow. The hidden Back button in the brief form is excluded (zero width).
 - Not tested: real devices, Safari. The "Get Started" and "WhatsApp" style short labels are my wording; the owner has not reviewed them.
+
+## Hero chip grid (Chromium via Playwright, touch mobile emulation, local server)
+
+The four chips now sit in one `ul.hero-chips` inside the photo container, as a 2 x 2 grid pinned 12px from the left, right and bottom of the photo. Applied up to 1100px wide (stacked and two-column hero), not only 1023px, so that 1024px is covered too; above 1100px the existing list below the photo is unchanged.
+
+Measured at 320, 360, 375, 390, 412, 430, 768 and 1024px:
+- all four chips inside the photo's box; equal widths (within 0.2px) and all 32px tall; columns and rows share edges; 12px side offsets; bottom offset 12px plus up to 4px of float;
+- every chip top is at 65% of the photo height or lower at 320 and 69 to 78% from 360 up, so none touches the top 60%;
+- every label on one line and not clipped; icons 14px and vertically centred with the text;
+- no horizontal overflow, no console errors;
+- the photo's layout size is identical at 100ms and when settled (the entrance only scales it), so the chips cause no shift;
+- entrance delays 950, 1030, 1110, 1190ms (80ms apart); the 6s float runs on the wrapper only (moved about 1px in a 2.5s sample at a random phase), is `paused` when the hero is scrolled away and `running` again on return;
+- JavaScript disabled and reduced motion at 390: all four chips visible, no float, no running animations under reduced motion.
+- Earlier hero layout and button checks still pass after the change.
+
+Departures from the brief:
+- Labels are shorter than the brief's examples because the chip text has to fit one line at 12px: from 375px up "Hyderabad-based", "Across India", "Tech and people", "Plain reporting"; below 375px "Hyderabad", "Across India", "Tech + people", "Plain reports". The full text stays in the HTML as a visually hidden span. The brief's "Tech, marketing, people" and "Plain-language reports" do not fit a half-width chip on a 390px phone.
+- At 320px all four chips still fit in the lower 35% of the photo, so I kept four in two columns instead of reducing to two.
+- Tablets use the same 2 x 2 grid, not one row of four: at 768px the photo is only about 343px wide, so four chips in a row cannot hold text.
+- The photo is 4:3.4 (was 4:3.2) so the chips stay below the faces.
+- I did not detect faces; "faces stay clear" is judged from the screenshots at 320, 390, 768 and 1024px.
 
 ## Not tested
 
