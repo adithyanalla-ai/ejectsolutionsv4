@@ -223,3 +223,10 @@ test('home hero: one-line proof wording, all four chips stay in the HTML', () =>
   assert.ok(h.includes('<p class="hero-proof">350+ admissions delivered for PP Savani University</p>'));
   for (const t of ['Based in Hyderabad', 'Working across India', 'Technology, marketing and people', 'Plain-language reporting']) assert.ok(h.includes(t), t);
 });
+
+test('hero buttons carry the full label in aria-label and a short label for phones', () => {
+  const h = html.get('/')!;
+  assert.ok(h.includes('aria-label="Let&#39;s Solve Your Challenge"') || h.includes("aria-label=\"Let's Solve Your Challenge\""));
+  assert.ok(h.includes('<span class="btn-short" aria-hidden="true">Get Started</span>'));
+  assert.ok(h.includes('aria-label="Explore Our Solutions"'));
+});
