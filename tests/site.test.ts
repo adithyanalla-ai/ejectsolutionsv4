@@ -230,3 +230,10 @@ test('hero buttons carry the full label in aria-label and a short label for phon
   assert.ok(h.includes('<span class="btn-short" aria-hidden="true">Get Started</span>'));
   assert.ok(h.includes('aria-label="Explore Our Solutions"'));
 });
+
+test('hero chips: one wrapper inside the photo container, full text kept for every chip', () => {
+  const h = html.get('/')!;
+  const m = h.match(/<div class="hero-photo">([\s\S]*?)<\/div><\/div><\/div><\/section>/);
+  assert.ok(m && /<ul class="tags hero-chips">/.test(m[1]), 'chips inside .hero-photo');
+  for (const t of ['Based in Hyderabad', 'Working across India', 'Technology, marketing and people', 'Plain-language reporting']) assert.ok(h.includes(`<span class="c-long">${t}</span>`), t);
+});
